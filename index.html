@@ -136,6 +136,10 @@ nav .me{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .gbtn.s2{margin-left:8px}
 @media(max-width:560px){.gbtn.s2{margin:10px 0 0}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com" crossorigin>
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -221,7 +225,7 @@ nav.open .h{display:block;flex:0 0 100%;order:9;font-size:17px;opacity:1;padding
   </div>
 
  <div class="wrap nowc" id="now">
-  <div class="nw-h"><span class="dot" aria-hidden="true"></span><h3>Now</h3><time datetime="2026-12-31">Updated 31 December 2026 · Lahore</time></div>
+  <div class="nw-h"><span class="dot" aria-hidden="true"></span><h3>Now</h3><time datetime="2026-12-31">Updated 31 December 2026 · Lahore · <a href="now.html">Permalink</a></time></div>
   <ul>
    <li><b>At P4A.</b> The bidding documents and draft PPP agreement for the Faisalabad–Chiniot–Sargodha Road, alongside the bus station and truck stands projects.</li>
    <li><b>At the Lahore Bar.</b> Setting up the Human Rights Committee as Co-Chairman, starting with its rules of business.</li>
@@ -350,6 +354,302 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     </div>
   </div>
 </section>
+<style>
+#world{background:#000;color:#f5f5f7;padding:clamp(80px,11vw,150px) 0 clamp(72px,9vw,120px);overflow:hidden;position:relative}
+#world .wrap{padding:0 max(5vw,16px);box-sizing:content-box}
+.wd-k{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#86868b;margin:0 0 18px}
+.wd-h{font:700 clamp(54px,10vw,140px)/.92 "Inter Tight",sans-serif;letter-spacing:-.055em;margin:0;background:linear-gradient(180deg,#fff 20%,#8e8e93);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.wd-l{font-size:clamp(19px,2.2vw,24px);line-height:1.45;color:#a1a1a6;max-width:46ch;margin:22px 0 0}
+.wd-stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:40px 0 0;padding:0;list-style:none}
+.wd-stats li{font-size:15px;color:#86868b}
+.wd-stats b{display:block;font:600 clamp(30px,3.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:#f5f5f7;margin-bottom:6px}
+/* stage */
+.fm{position:relative;margin:clamp(48px,7vw,88px) auto 0;width:min(100%,1600px);aspect-ratio:2.39/1;background:#000;overflow:hidden;isolation:isolate;outline:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+@media(min-width:1601px){.fm{border-radius:24px}}
+.fm:focus-visible{box-shadow:0 0 0 3px #2997ff}
+.fm .sc{position:absolute;inset:0;opacity:0;will-change:opacity;pointer-events:none}
+.fm .ph{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;will-change:transform;filter:contrast(1.08) saturate(.9) brightness(.82);background:#0b0b0f}
+.fm canvas{position:absolute;inset:0;width:100%;height:100%}
+.fm .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 100%),radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.6) 100%)}
+.fm .gd{position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(115deg,rgba(255,150,60,.28),rgba(0,0,0,0) 40%,rgba(0,90,140,.3))}
+.fm .tx{position:absolute;left:clamp(22px,5.5%,96px);right:clamp(22px,5.5%,96px);bottom:clamp(26px,9%,120px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 40px}
+.fm .no{grid-column:1/-1;font:600 clamp(11px,1vw,14px) Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;gap:14px;align-items:center}
+.fm .no span:first-child{white-space:nowrap}
+.fm .no i{display:block;width:clamp(28px,4vw,64px);height:1px;background:rgba(255,255,255,.5);transform-origin:left}
+.fm .nm{font:700 clamp(34px,6.4vw,104px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em;color:#fff;margin:0;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.fm .pl{font-size:clamp(13px,1.25vw,18px);color:rgba(255,255,255,.78);margin-top:12px}
+.fm .ln{grid-column:1/-1;font-size:clamp(14px,1.35vw,20px);line-height:1.45;color:rgba(255,255,255,.88);max-width:56ch}
+.fm .fst{text-align:right;font:600 clamp(40px,5.6vw,92px)/.9 "Inter Tight",sans-serif;letter-spacing:-.045em;color:#fff;white-space:nowrap}
+.fm .fst small{display:block;font:500 clamp(11px,1vw,14px)/1.3 Inter,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.7);margin-top:8px;white-space:normal;max-width:22ch;margin-left:auto}
+.fm .ttl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 8%}
+.fm .ttl p{margin:0;font:600 clamp(24px,4.2vw,64px)/1.08 "Inter Tight",sans-serif;letter-spacing:-.035em;color:#f5f5f7}
+.fm .ttl p+p{margin-top:.25em;color:#8e8e93}
+.fm .ttl small{display:block;margin-top:28px;font:500 clamp(11px,1.05vw,15px) Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#86868b}
+.fm .ttl a{display:inline-flex;margin:30px auto 0;pointer-events:auto;min-height:44px;align-items:center;padding:0 22px;border-radius:980px;background:#f5f5f7;color:#000;font:500 16px Inter,sans-serif;text-decoration:none}
+.fm .leak{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen;opacity:0;background:radial-gradient(40% 60% at 30% 50%,rgba(255,170,90,.55),transparent 70%),radial-gradient(30% 50% at 75% 40%,rgba(255,90,60,.35),transparent 70%)}
+.fm .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:fmg .9s steps(6) infinite}
+@keyframes fmg{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.fm .bars::before,.fm .bars::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:3;transition:height .9s cubic-bezier(.7,0,.2,1)}
+.fm .bars::before{top:0}.fm .bars::after{bottom:0}
+.fm.playing .bars::before,.fm.playing .bars::after{height:3.2%}
+/* poster + controls */
+.fm .pst{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(60% 70% at 50% 50%,rgba(20,20,26,.2),#000 90%);transition:opacity .7s}
+.fm.started .pst{opacity:0;pointer-events:none}
+.fm .pst b{font:600 clamp(11px,1vw,14px) Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#86868b}
+.fm .pst strong{display:block;margin:14px 0 26px;font:700 clamp(36px,6vw,92px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em;color:#fff}
+.fm .big{width:clamp(64px,7vw,92px);height:clamp(64px,7vw,92px);border-radius:50%;border:0;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .3s,background .3s}
+.fm .big:hover{transform:scale(1.06);background:rgba(255,255,255,.24)}
+.fm .big svg{width:34%;height:34%;margin-left:6%}
+.fm .pst span{margin-top:18px;font-size:14px;color:#86868b}
+.fc{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px clamp(14px,2vw,28px) clamp(12px,1.6vw,20px);background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.fm.started:hover .fc,.fm.started:focus-within .fc,.fm.ended .fc,.fm.paused.started .fc{opacity:1;transform:none}
+.fc button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.fc button:hover{background:rgba(255,255,255,.24)}
+.fc button svg{width:15px;height:15px}
+.fc .sg{flex:1;display:flex;gap:4px;height:22px;align-items:center}
+.fc .sg button{flex:1;width:auto;height:22px;border-radius:0;background:none;padding:0;position:relative}
+.fc .sg button::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:rgba(255,255,255,.25)}
+.fc .sg button i{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#fff;width:0}
+.fc .sg button:hover::before{background:rgba(255,255,255,.45)}
+.fc .tm{font:500 12px Inter,sans-serif;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8);min-width:86px;text-align:right}
+.fc .snd{width:auto;padding:0 12px;border-radius:980px;font:500 12px Inter,sans-serif;gap:6px;display:flex;align-items:center}
+.fc .snd[aria-pressed="true"]{background:#f5f5f7;color:#000}
+.fcap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:min(100%,1600px);margin:14px auto 0;padding:0 max(5vw,16px);box-sizing:border-box;font-size:13px;color:#6e6e73}
+.fcap button{background:none;border:0;color:#86868b;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .fm{aspect-ratio:4/5}
+ .fm .tx{grid-template-columns:1fr;bottom:72px}
+ .fm .fst{text-align:left}.fm .fst small{margin-left:0}
+ .fm .ln{font-size:15px}
+ .fc{opacity:1;transform:none}.fc .tm{display:none}
+ .fm .bars{display:none}
+}
+/* portfolio index */
+.pf{margin-top:clamp(72px,9vw,120px)}
+.pf-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.pf-h h3{font:600 clamp(30px,3.6vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;color:#f5f5f7}
+.pf-f{display:flex;gap:8px;flex-wrap:wrap}
+.pf-f button{border:1px solid #3a3a3c;background:none;color:#a1a1a6;border-radius:980px;padding:7px 14px;font:500 13px Inter,sans-serif;cursor:pointer;transition:all .25s}
+.pf-f button[aria-pressed="true"]{background:#f5f5f7;border-color:#f5f5f7;color:#000}
+.pf ol{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid #2c2c2e}
+.pf li{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;align-items:baseline;padding:20px 8px;border-bottom:1px solid #2c2c2e;color:#a1a1a6;font-size:15px;transition:background .3s,color .3s,opacity .4s;position:relative}
+.pf li[data-ch]{cursor:pointer}
+.pf li:hover{background:rgba(255,255,255,.04);color:#d2d2d7}
+.pf li .i{font:500 13px Inter,sans-serif;color:#6e6e73;font-variant-numeric:tabular-nums}
+.pf li b{font:600 clamp(18px,1.8vw,24px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#f5f5f7}
+.pf li .s{white-space:nowrap}
+.pf li .m{font:600 17px "Inter Tight",sans-serif;color:#f5f5f7;text-align:right}
+.pf li .m small{display:block;font:400 12px Inter,sans-serif;color:#86868b}
+.pf li .pl2{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font:500 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2997ff;vertical-align:middle}
+.pf li.off{display:none}
+@media(max-width:860px){.pf li{grid-template-columns:32px minmax(0,1fr) auto;gap:6px 12px}.pf li .c,.pf li .mo{grid-column:2/-1;font-size:13px}.pf li .s{display:none}.pf li .m{grid-row:1;grid-column:3}}
+.pf-pv{position:fixed;left:0;top:0;z-index:60;width:260px;aspect-ratio:3/2;border-radius:16px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pf-pv.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pf-pv img{width:100%;height:100%;object-fit:cover}
+.pf-note{margin-top:22px;font-size:13px;color:#6e6e73;max-width:80ch}
+.pf-cr{margin-top:14px;font-size:13px;color:#6e6e73}
+.pf-cr summary{cursor:pointer;color:#86868b}
+.pf-cr ul{margin:10px 0 0;padding-left:18px;columns:2;column-gap:40px}
+.pf-cr a{color:#86868b}
+@media(max-width:700px){.pf-cr ul{columns:1}}
+@media (prefers-reduced-motion:reduce){.fm .grain{animation:none}.pf-pv{display:none}}
+</style>
+
+<section id="world" aria-labelledby="wd-h">
+  <div class="wrap" style="display:block">
+    <p class="wd-k rv">The world's partnerships</p>
+    <h2 class="wd-h rv" id="wd-h">Built together.</h2>
+    <p class="wd-l rv">Tunnels, bridges, airports, metros and power. Landmarks on five continents that the State and private partners delivered together, under contract.</p>
+    <ul class="wd-stats rv" aria-label="The portfolio in numbers">
+      <li><b>11</b>projects</li><li><b>11</b>countries</li><li><b>5</b>continents</li><li><b>7</b>sectors</li><li><b>€22.2bn</b>largest concession bid</li>
+    </ul>
+  </div>
+
+  <div class="fm" id="fm" tabindex="0" role="region" aria-roledescription="film" aria-label="Built together: a one-minute film about eight public-private partnerships. Space to play or pause, arrow keys to change chapter." data-cursor="Play">
+    <div class="scs" id="fm-scs"></div>
+    <div class="leak" id="fm-leak"></div>
+    <div class="grain"></div>
+    <div class="bars"></div>
+    <div class="pst" id="fm-pst">
+      <b>A short film</b>
+      <strong>Built together.</strong>
+      <button class="big" type="button" id="fm-big" aria-label="Play the film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
+      <span id="fm-len">1:04</span>
+    </div>
+    <div class="fc" id="fm-fc">
+      <button type="button" id="fm-pp" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <div class="sg" id="fm-sg" role="group" aria-label="Chapters"></div>
+      <span class="tm" id="fm-tm">0:00 / 1:04</span>
+      <button type="button" class="snd" id="fm-snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" id="fm-sw"/></svg>Sound</button>
+      <button type="button" id="fm-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+  <div class="fcap"><span id="fm-now" aria-live="polite">Press play, or pick a project below.</span><span>Photographs: Unsplash and Pexels contributors, credited below.</span></div>
+
+  <div class="wrap pf" style="display:block">
+    <div class="pf-h rv">
+      <h3>The portfolio.</h3>
+      <div class="pf-f" id="pf-f" role="group" aria-label="Filter by sector">
+        <button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="Transport">Transport</button><button type="button" aria-pressed="false" data-f="Energy">Energy and mining</button><button type="button" aria-pressed="false" data-f="Social">Health</button>
+      </div>
+    </div>
+    <ol id="pf-l"></ol>
+    <p class="pf-note">Figures come from the projects' operators, governments and lenders. Model names follow the project's own description; terms are for the main concession or partnership agreement.</p>
+    <details class="pf-cr"><summary>Photo credits</summary><ul id="pf-cr"></ul><p>The Channel Tunnel chapter is an animated illustration, not a photograph.</p></details>
+  </div>
+  <div class="pf-pv" id="pf-pv" aria-hidden="true"><img alt="" id="pf-pvi"></div>
+</section>
+
+<script>
+(function(){
+var U=function(id,w){return 'https://images.unsplash.com/'+id+'?w='+w+'&q=78&auto=format&fit=crop'};
+var PX=function(id,w){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+w};
+var IMG={
+ mil:{u:function(w){return U('photo-1679516992785-bb14b03454fe',w)},by:'Vladan Raznatovic',src:'Unsplash',href:'https://unsplash.com/photos/a-very-long-bridge-spanning-over-a-valley-2hYPDSKKbMc'},
+ ist:{u:function(w){return U('photo-1596678797405-a1f8755a3280',w)},by:'Artem Bryzgalov',src:'Unsplash',href:'https://unsplash.com/photos/people-walking-inside-building-during-daytime-qmwRSpmt2O0'},
+ vdg:{u:function(w){return U('photo-1703868673325-64d7d7afa618',w)},by:'William Warby',src:'Unsplash',href:'https://unsplash.com/photos/a-long-bridge-over-a-body-of-water-wwt99cy9jTk'},
+ hyd:{u:function(w){return U('photo-1648644676905-802a9aecff54',w)},by:'Rushikesh Patil',src:'Unsplash',href:'https://unsplash.com/photos/a-train-in-a-train-station-AtnY-4VvxKk'},
+ cfb:{u:function(w){return U('photo-1760839921274-4c17860492f4',w)},by:'Yifan Dong',src:'Unsplash',href:'https://unsplash.com/photos/a-long-bridge-over-the-ocean-under-clouds-BiZDuh_D-ws'},
+ noor:{u:function(w){return PX('37684096',w)},by:'Pierre Matile',src:'Pexels',href:'https://www.pexels.com/photo/solar-power-station-in-morocco-s-desert-landscape-37684096/'},
+ rio:{u:function(w){return U('photo-1683576657026-e8862b54e13c',w)},by:'Above Horizon',src:'Unsplash',href:'https://unsplash.com/photos/a-large-bridge-spanning-over-a-large-body-of-water-hn1M0HfmC90'}
+};
+// film chapters
+var C=[
+ {id:'tun',name:'Channel Tunnel',place:'United Kingdom and France · Rail · 1994',stat:[50,'km'],sub:'beneath the sea and the chalk',line:'Two governments, one concession and no public money. The concession runs until 2086.',draw:'tunnel',chord:[38,45,52,57]},
+ {id:'mil',name:'Millau Viaduct',place:'France · Road · 2004',stat:[343,'m'],sub:'to the top of its masts',line:'Eiffage financed, designed and built it under a 78-year concession, three years of it construction.',kb:[1.03,1.15,-2,0,2,-1],chord:[34,41,50,57]},
+ {id:'ist',name:'Istanbul Airport',place:'Türkiye · Aviation · 2018',stat:[200,'M'],sub:'passengers a year at full build-out',line:'A 25-year concession, won with a bid of €22.2 billion paid to the State over its term.',kb:[1.12,1.02,0,-1,0,1],chord:[41,48,53,60]},
+ {id:'vdg',name:'Vasco da Gama Bridge',place:'Portugal · Road · 1998',stat:[17.2,'km'],sub:'including its approach viaducts',line:'Lusoponte designed, built, financed and runs it. For twenty years it was the longest bridge in Europe.',kb:[1.02,1.12,2,0,-2,0],chord:[36,43,50,55]},
+ {id:'hyd',name:'Hyderabad Metro Rail',place:'India · Urban rail · 2017',stat:[69.2,'km'],sub:'of elevated line, 66 stations',line:'The world’s largest metro rail system delivered as a PPP, on a design-build-finance-operate-transfer basis.',kb:[1.04,1.14,-1,1,1,0],chord:[43,50,55,62]},
+ {id:'cfb',name:'Confederation Bridge',place:'Canada · Road · 1997',stat:[12.9,'km'],sub:'across the Northumberland Strait',line:'The longest bridge over ice-covered water. It passes to the Government of Canada in 2032.',kb:[1.14,1.03,1,0,-1,0],chord:[38,45,53,57]},
+ {id:'noor',name:'Noor Ouarzazate',place:'Morocco · Solar power · 2016',stat:[580,'MW'],sub:'across four plants',line:'A build-own-operate-transfer partnership between private developers and Morocco’s solar agency, Masen.',kb:[1.03,1.13,0,1,0,-1],chord:[34,41,48,53]},
+ {id:'rio',name:'Rio–Antirrio Bridge',place:'Greece · Road · 2004',stat:[2252,'m'],sub:'of continuously suspended deck',line:'Designed, financed and built under a 42-year concession. It returns to the Greek State in 2039.',kb:[1.12,1.02,-1,0,1,1],chord:[45,52,57,64]}
+];
+var OPEN=5.2,DUR=7.6,FIN=8,OV=1.1;
+var T=[],t0=0;
+T.push({k:'open',s:0,d:OPEN});t0=OPEN-OV;
+C.forEach(function(c,i){T.push({k:'ch',c:c,i:i,s:t0,d:DUR});t0+=DUR-OV});
+T.push({k:'fin',s:t0,d:FIN});var TOTAL=t0+FIN;
+var fm=document.getElementById('fm'),scs=document.getElementById('fm-scs'),leak=document.getElementById('fm-leak'),sg=document.getElementById('fm-sg'),tm=document.getElementById('fm-tm'),now=document.getElementById('fm-now');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W=function(){var w=fm.clientWidth*(window.devicePixelRatio||1);return w>1800?2400:w>1100?1600:w>700?1200:900};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+// build scenes
+T.forEach(function(s,i){var el=document.createElement('div');el.className='sc';s.el=el;
+ if(s.k==='open'){el.innerHTML='<div class="ttl"><p data-w>Some things are too big</p><p data-w>for either side to build alone.</p></div>'}
+ else if(s.k==='fin'){el.innerHTML='<div class="ttl"><p data-w>Every one of them began as a contract.</p><p data-w>Punjab is writing its own.</p><small data-w>Design · Build · Finance · Operate · Transfer</small><div data-w><a href="punjab-ppp-act-2025.html">Read the Punjab PPP Act 2025 guide</a></div></div>'}
+ else{var c=s.c;el.innerHTML=(c.draw?'<canvas></canvas>':'<img class="ph" alt="" decoding="async">')+'<div class="gd"></div><div class="gr"></div><div class="tx"><div class="no" data-w><span>'+String(s.i+1).padStart(2,'0')+' / 08</span><i></i><span>'+esc(c.place)+'</span></div><div><h3 class="nm" data-w>'+esc(c.name)+'</h3></div><div class="fst" data-w><span class="cnt">0</span> '+c.stat[1]+'<small>'+esc(c.sub)+'</small></div><p class="ln" data-w>'+esc(c.line)+'</p></div>';
+  s.img=el.querySelector('img');s.cv=el.querySelector('canvas');s.cnt=el.querySelector('.cnt')}
+ s.w=[].slice.call(el.querySelectorAll('[data-w]'));scs.appendChild(el)});
+// segments
+var segs=C.map(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Chapter '+(i+1)+': '+c.name);b.innerHTML='<i></i>';b.addEventListener('click',function(e){e.stopPropagation();seek(T[i+1].s+.01);play()});sg.appendChild(b);return b});
+var loaded={};
+function load(s){if(!s||!s.img||loaded[s.c.id])return;loaded[s.c.id]=1;s.img.src=IMG[s.c.id].u(W())}
+var t=0,playing=false,started=false,last=0,raf=0,cur=-1;
+function ease(x){return x<0?0:x>1?1:1-Math.pow(1-x,3)}
+function eio(x){x=x<0?0:x>1?1:x;return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function fmt(x){x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
+function render(){
+ var active=-1,lk=0;
+ T.forEach(function(s,i){var lt=t-s.s,on=lt>=-0.05&&lt<=s.d;
+  if(!on){if(s.el.style.opacity!=='0')s.el.style.opacity=0;return}
+  if(i+1<T.length)load(T[i+1]);if(i+2<T.length)load(T[i+2]);
+  var a=Math.min(1,lt/OV,(s.d-lt)/OV);if(i===0)a=Math.min(1,lt/0.6,(s.d-lt)/OV);if(i===T.length-1)a=Math.min(1,lt/OV);
+  s.el.style.opacity=Math.max(0,a).toFixed(3);
+  if(a>.5)active=i;
+  var p=lt/s.d;
+  if(s.img&&s.c.kb){var k=s.c.kb,sc=k[0]+(k[1]-k[0])*p,x=k[2]+(k[4]-k[2])*p,y=k[3]+(k[5]-k[3])*p;if(reduce){sc=1.04;x=y=0}s.img.style.transform='translate3d('+x+'%,'+y+'%,0) scale('+sc.toFixed(4)+')'}
+  if(s.cv)tunnel(s.cv,lt);
+  // text choreography
+  s.w.forEach(function(el,j){var st=(s.k==='ch'?[0.35,0.55,1.05,1.7][j]:0.25+j*0.9),q=ease((lt-st)/1.1);if(reduce)q=lt>st?1:0;
+   var ex=1-ease((lt-(s.d-OV-0.2))/0.9);if(s.k==='fin')ex=1;q=Math.min(q,ex);
+   el.style.opacity=q.toFixed(3);el.style.transform='translate3d(0,'+((1-q)*28).toFixed(1)+'px,0)';el.style.filter=q<.99?'blur('+((1-q)*8).toFixed(1)+'px)':'none';
+   if(s.k==='ch'&&j===1)el.style.clipPath='inset(0 0 '+((1-q)*100).toFixed(1)+'% 0)'});
+  if(s.cnt){var v=s.c.stat[0],q2=eio((lt-1.05)/1.8);var dec=String(v).indexOf('.')>-1?1:0;s.cnt.textContent=(v*q2).toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
+  if(i>0&&lt<OV){lk=Math.max(lk,Math.sin(Math.PI*lt/OV))}
+ });
+ leak.style.opacity=reduce?0:(lk*.55).toFixed(3);
+ // UI
+ segs.forEach(function(b,i){var s=T[i+1],e=T[i+2]?T[i+2].s:TOTAL;var f=(t-s.s)/(e-s.s);b.firstChild.style.width=(Math.max(0,Math.min(1,f))*100)+'%'});
+ tm.textContent=fmt(t)+' / '+fmt(TOTAL);
+ if(active!==cur){cur=active;var s=T[active];if(s){now.textContent=s.k==='ch'?'Chapter '+(s.i+1)+' of 8 · '+s.c.name:s.k==='fin'?'Built together.':'Built together.';if(s.k==='ch')snd.chord(s.c.chord,true);if(s.k==='fin')snd.chord([38,45,50,54,57],true)}}
+}
+// Channel Tunnel illustration: a tunnel flythrough
+function tunnel(cv,lt){var dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth*dpr,h=cv.clientHeight*dpr;if(cv.width!==w){cv.width=w;cv.height=h}
+ var x=cv.getContext('2d');x.fillStyle='#030406';x.fillRect(0,0,w,h);
+ var cx=w*.5,cy=h*.52,speed=reduce?0:1.6,z0=(lt*speed)%1;
+ var g=x.createRadialGradient(cx,cy,0,cx,cy,h*.5);g.addColorStop(0,'rgba(255,214,160,.9)');g.addColorStop(.08,'rgba(255,170,90,.35)');g.addColorStop(.4,'rgba(40,30,20,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+ for(var i=26;i>=0;i--){var z=i+1-z0;if(z<=0.05)continue;var r=h*1.25/z,a=Math.min(1,1.6/z)*(1-z/27);
+  x.beginPath();x.ellipse(cx,cy,r*1.12,r*.82,0,0,Math.PI*2);x.lineWidth=Math.max(1,6*dpr/z);x.strokeStyle='rgba(120,130,140,'+(a*.55).toFixed(3)+')';x.stroke();
+  var ly=cy+r*.62;for(var s=-1;s<=1;s+=2){var lx=cx+s*r*.86;x.beginPath();x.arc(lx,cy-r*.2,Math.max(1,10*dpr/z),0,Math.PI*2);x.fillStyle='rgba(255,196,120,'+(a*.9).toFixed(3)+')';x.fill()}
+  if(i%2===0){x.fillStyle='rgba(255,255,255,'+(a*.18).toFixed(3)+')';x.fillRect(cx-r*.03,ly,r*.06,Math.max(1,r*.02))}}
+ var v=x.createRadialGradient(cx,cy,h*.2,cx,cy,w*.7);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=v;x.fillRect(0,0,w,h)}
+function loop(ts){var dt=last?(ts-last)/1000:0;last=ts;if(playing){t+=Math.min(dt,.1);if(t>=TOTAL){t=TOTAL;pause();fm.classList.add('ended');pp.setAttribute('aria-label','Replay');pp.innerHTML=ICON.replay}}render();raf=playing?requestAnimationFrame(loop):0}
+var pp=document.getElementById('fm-pp');
+var ICON={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',replay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>'};
+function play(){if(t>=TOTAL){t=0}fm.classList.remove('ended');started=true;fm.classList.add('started','playing');fm.classList.remove('paused');playing=true;last=0;pp.innerHTML=ICON.pause;pp.setAttribute('aria-label','Pause');fm.dataset.cursor='Pause';snd.resume();if(!raf)raf=requestAnimationFrame(loop)}
+function pause(){playing=false;fm.classList.remove('playing');fm.classList.add('paused');pp.innerHTML=ICON.play;pp.setAttribute('aria-label','Play');fm.dataset.cursor='Play';snd.hush()}
+function seek(x){t=Math.max(0,Math.min(TOTAL-.01,x));cur=-1;render()}
+window.fmPlayChapter=function(i){fm.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});seek(T[i+1].s+.01);setTimeout(play,reduce?0:450)};
+document.getElementById('fm-big').addEventListener('click',function(e){e.stopPropagation();user=true;play()});
+pp.addEventListener('click',function(e){e.stopPropagation();user=true;playing?pause():play()});
+fm.addEventListener('click',function(e){if(e.target.closest('a,.fc'))return;user=true;playing?pause():play()});
+fm.addEventListener('keydown',function(e){if(e.target.closest('.fc')&&e.key!==' ')return;var ci=Math.max(0,cur-1);
+ if(e.key===' '||e.key==='k'){e.preventDefault();user=true;playing?pause():play()}
+ else if(e.key==='ArrowRight'){e.preventDefault();seek(T[Math.min(C.length,ci+2)].s+.01);if(!playing)play()}
+ else if(e.key==='ArrowLeft'){e.preventDefault();seek(T[Math.max(1,ci)].s+.01);if(!playing)play()}
+ else if(e.key==='f'){toggleFs()}});
+function toggleFs(){var d=document;if(d.fullscreenElement){d.exitFullscreen()}else if(fm.requestFullscreen){fm.requestFullscreen().catch(function(){})}else if(fm.webkitRequestFullscreen){fm.webkitRequestFullscreen()}}
+document.getElementById('fm-fs').addEventListener('click',function(e){e.stopPropagation();toggleFs()});
+// autoplay when in view (no sound), pause when it leaves
+var user=false;
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.55){if(!reduce&&!playing&&!fm.classList.contains('ended')&&(!started||!user))play()}else if(playing&&en.intersectionRatio<.2){pause()}})},{threshold:[0,.2,.55,.8]}).observe(fm);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)pause()});
+// ---- optional score (Web Audio, synthesised in the browser) ----
+var snd=(function(){var A=null,M,V=[],F,on=false,last=null;
+ function hz(m){return 440*Math.pow(2,(m-69)/12)}
+ function init(){A=new (window.AudioContext||window.webkitAudioContext)();M=A.createGain();M.gain.value=0;
+  var rv=A.createConvolver(),len=A.sampleRate*3.2,b=A.createBuffer(2,len,A.sampleRate);for(var ch=0;ch<2;ch++){var d=b.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rv.buffer=b;
+  var wet=A.createGain();wet.gain.value=.55;F=A.createBiquadFilter();F.type='lowpass';F.frequency.value=900;F.Q.value=.4;
+  F.connect(M);F.connect(rv);rv.connect(wet);wet.connect(M);M.connect(A.destination);
+  for(var i=0;i<5;i++){var o=A.createOscillator(),o2=A.createOscillator(),g=A.createGain();o.type='sawtooth';o2.type='triangle';o.detune.value=-7+i*3;o2.detune.value=5;g.gain.value=0;o.connect(g);o2.connect(g);g.connect(F);o.start();o2.start();V.push({o:o,o2:o2,g:g})}
+  var lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=.07;lg.gain.value=320;lfo.connect(lg);lg.connect(F.frequency);lfo.start()}
+ function boom(){if(!A||!on)return;var n=A.currentTime,o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.setValueAtTime(70,n);o.frequency.exponentialRampToValueAtTime(34,n+1.4);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.55,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+1.8);o.connect(g);g.connect(M);o.start(n);o.stop(n+2)}
+ return{chord:function(c,hit){last=c;if(!A||!on)return;var n=A.currentTime;V.forEach(function(v,i){var m=c[i%c.length]+(i>=c.length?12:0);v.o.frequency.setTargetAtTime(hz(m),n,.6);v.o2.frequency.setTargetAtTime(hz(m+12),n,.6);v.g.gain.setTargetAtTime(i<c.length?.05:.025,n,.8)});if(hit)setTimeout(boom,350)},
+  resume:function(){if(on&&A){A.resume();M.gain.setTargetAtTime(.6,A.currentTime,.8)}},
+  hush:function(){if(A)M.gain.setTargetAtTime(0,A.currentTime,.25)},
+  toggle:function(){on=!on;if(on&&!A)init();if(on){A.resume();if(last)this.chord(last,false);if(playing)M.gain.setTargetAtTime(.6,A.currentTime,.8)}else this.hush();return on}}})();
+document.getElementById('fm-len').textContent=fmt(TOTAL)+' · Eight partnerships · Optional sound';
+load(T[1]);render();
+var sb=document.getElementById('fm-snd');sb.addEventListener('click',function(e){e.stopPropagation();var o=snd.toggle();sb.setAttribute('aria-pressed',o);user=true;if(o&&!playing)play()});
+
+// ---- portfolio index ----
+var P=[
+ ['Channel Tunnel','United Kingdom · France','Rail','Transport','Concession: finance, build and operate','50 km','to 2086',0],
+ ['Millau Viaduct','France','Road','Transport','Concession: finance, design, build, operate','343 m','78 years',1],
+ ['Istanbul Airport','Türkiye','Aviation','Transport','25-year operating concession','200 million','passengers a year, full build-out',2],
+ ['Vasco da Gama Bridge','Portugal','Road','Transport','Concession: design, build, finance, operate','17.2 km','to 2030',3],
+ ['Hyderabad Metro Rail','India','Urban rail','Transport','Design, build, finance, operate, transfer','69.2 km','signed 2010',4],
+ ['Confederation Bridge','Canada','Road','Transport','Design, build, finance, operate, maintain','12.9 km','handback 2032',5],
+ ['Noor Ouarzazate','Morocco','Solar power','Energy','Build, own, operate, transfer','580 MW','25-year power purchase',6],
+ ['Rio–Antirrio Bridge','Greece','Road','Transport','Concession: design, finance, build, operate','2,252 m','to 2039',7],
+ ['Queen Alia International Airport','Jordan','Aviation','Transport','25-year build-operate-transfer concession','First','airport PPP in the Middle East',-1],
+ ['Royal Adelaide Hospital','Australia','Health','Social','Public-private partnership','800','beds',-1],
+ ['Thar Coal Block II','Pakistan','Mining and power','Energy','Joint venture: Government of Sindh and private sponsors','11.2 Mt','a year, from 2026',-1]
+];
+var pl=document.getElementById('pf-l'),pv=document.getElementById('pf-pv'),pvi=document.getElementById('pf-pvi');
+pl.innerHTML=P.map(function(r,i){return '<li data-g="'+r[3]+'"'+(r[7]>=0?' data-ch="'+r[7]+'" tabindex="0" role="button" aria-label="Play chapter: '+esc(r[0])+'" data-cursor="Watch"':'')+'><span class="i">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(r[0])+'</b>'+(r[7]>=0?'<span class="pl2" aria-hidden="true">▶ Film</span>':'')+'</span><span class="c">'+esc(r[1])+'</span><span class="s">'+esc(r[2])+'</span><span class="mo">'+esc(r[4])+'</span><span class="m">'+esc(r[5])+'<small>'+esc(r[6])+'</small></span></li>'}).join('');
+[].forEach.call(pl.children,function(li){var ch=li.dataset.ch;if(ch===undefined)return;var go=function(){window.fmPlayChapter(+ch)};
+ li.addEventListener('click',go);li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+ var id=C[+ch].id;li.addEventListener('mouseenter',function(){if(!IMG[id])return;pvi.src=IMG[id].u(600);pv.classList.add('on')});li.addEventListener('mouseleave',function(){pv.classList.remove('on')})});
+var px=0,py=0,tx=0,ty=0,pvr=0;
+pl.addEventListener('mousemove',function(e){tx=e.clientX+170;ty=e.clientY;if(!pvr)pvr=requestAnimationFrame(function f(){px+=(tx-px)*.18;py+=(ty-py)*.18;pv.style.left=px+'px';pv.style.top=py+'px';pvr=Math.abs(tx-px)+Math.abs(ty-py)>.5?requestAnimationFrame(f):0})});
+pl.addEventListener('mouseenter',function(e){px=tx=e.clientX+170;py=ty=e.clientY});
+document.getElementById('pf-f').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});var f=b.dataset.f;[].forEach.call(pl.children,function(li){li.classList.toggle('off',f!=='all'&&li.dataset.g!==f)})});
+document.getElementById('pf-cr').innerHTML=C.filter(function(c){return IMG[c.id]}).map(function(c){var m=IMG[c.id];return '<li>'+esc(c.name)+': <a href="'+m.href+'" rel="noopener" target="_blank">'+esc(m.by)+'</a> on '+m.src+'</li>'}).join('');
+})();
+</script>
+
+
 
 <style>
 .ins{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-top:56px}
@@ -807,7 +1107,7 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max
     </dl>
   </div>
 </section>
-<footer><div><span>© 2026 Arman Nazir Chaudhry · Updated 31 December 2026</span><span class="fl"><a href="punjab-ppp-act-2025.html">PPP Act guide</a><a href="ppp-glossary.html">Glossary</a><a href="punjab-ppp-act-2025-ur.html" lang="ur" hreflang="ur">اردو</a><a href="https://www.linkedin.com/in/armannazirchaudhry">LinkedIn</a><a href="arman-nazir-chaudhry.vcf" download>Save contact</a></span></div></footer>
+<footer><div><span>© 2026 Arman Nazir Chaudhry · Updated 31 December 2026 · Visits counted anonymously, without cookies</span><span class="fl"><a href="punjab-ppp-act-2025.html">PPP Act guide</a><a href="now.html">Now</a><a href="ppp-glossary.html">Glossary</a><a href="punjab-ppp-act-2025-ur.html" lang="ur" hreflang="ur">اردو</a><a href="https://www.linkedin.com/in/armannazirchaudhry">LinkedIn</a><a href="arman-nazir-chaudhry.vcf" download>Save contact</a></span></div></footer>
 
 <script>
 {
@@ -895,7 +1195,7 @@ document.getElementById('aw').innerHTML=aw.map(([a,b])=>`<li><b>${a}</b>${b}</li
     ['.quote .wrap > *',''],['#by > *',''],
     ['#berkeley img','z'],['#berkeley .wrap > div > *',''],
     ['section.band.alt:not([id]) .wrap > *:not(h2):not(.lead)',''],
-    ['#play .gm','z'],['#contact .wrap > *','']
+    ['#world .wd-k, #world .wd-h, #world .wd-l, #world .wd-stats, #world .pf-h',''],['#play .gm','z'],['#contact .wrap > *','']
   ];
   var seen=new Set(),all=[];
   groups.forEach(function(g){
@@ -953,7 +1253,7 @@ document.getElementById('aw').innerHTML=aw.map(([a,b])=>`<li><b>${a}</b>${b}</li
 </div>
 <script>
 {
-const D=[["Sections", "About", "#about", "Who I am", "A"], ["Sections", "Now", "#now", "What I'm working on", "N"], ["Sections", "Work", "#work", "Practice, numbers and matters", "W", "matters first women bank privatisation p4a experience"], ["Sections", "From idea to handback", "#lifecycle", "Where the legal work sits in a PPP", "PPP", "design build finance operate transfer lifecycle"], ["Sections", "Insights", "#insights", "Notes on the PPP Act", "I", "arbitration unsolicited disclosure notes articles writing"], ["Sections", "Academics", "#academics", "LLM, Bar course and LLB", "Ac", "education university merits city st georges"], ["Sections", "Journey", "#journey", "Timeline from 2017", "J"], ["Sections", "Beyond law", "#beyond", "Debate, diplomacy, service", "B"], ["Sections", "Berkeley", "#berkeley", "Best Delegate, aged 15", "UC"], ["Sections", "Play Obiter", "#play", "The daily legal trivia game", "▶"], ["Sections", "Contact", "#contact", "Get in touch", "@"], ["Actions", "Copy email address", "copy", "", "⧉"], ["Actions", "Email me", "mail", "Opens your mail app", "✉"], ["Actions", "Connect on LinkedIn", "https://www.linkedin.com/in/armannazirchaudhry", "in/armannazirchaudhry", "in"], ["Actions", "Save contact card", "arman-nazir-chaudhry.vcf", "Download .vcf", "+"], ["Actions", "Open the PPP Act guide", "punjab-ppp-act-2025.html", "All 49 sections", "§"], ["Actions", "PPP glossary", "ppp-glossary.html", "31 terms in plain English", "Aa", "definitions terms words dictionary"], ["Actions", "PPP Act guide in Urdu", "punjab-ppp-act-2025-ur.html", "اردو میں", "ار", "urdu translation"], ["PPP glossary", "Addendum", "ppp-glossary.html#addendum", "Glossary", "Aa", "a formal change or clarification to bidding documents, issued during the bidding period and binding on every bidder."], ["PPP glossary", "Availability payment", "ppp-glossary.html#availability-payment", "Glossary", "Aa", "a regular payment from the public side to the private partner for keeping an asset available to an agreed standard, instead of, or as well as, charges paid by users."], ["PPP glossary", "Bid security", "ppp-glossary.html#bid-security", "Glossary", "Aa", "a guarantee or deposit that shows a bid is serious. it can be forfeited if the bidder withdraws its bid or refuses to sign the contract."], ["PPP glossary", "Build–Operate–Transfer (BOT)", "ppp-glossary.html#build-operate-transfer-bot", "Glossary", "Aa", "a ppp model in which the private partner builds an asset, runs it for a fixed term and then transfers it to the public side."], ["PPP glossary", "Commercial operations date", "ppp-glossary.html#commercial-operations-date", "Glossary", "Aa", "the date a project begins operating commercially. under the act, the private partner reimburses project development costs before commercial operations begin."], ["PPP glossary", "Concession", "ppp-glossary.html#concession", "Glossary", "Aa", "the right given to a private partner to build or run a public asset, and earn from it, for a set term."], ["PPP glossary", "Contingent liability", "ppp-glossary.html#contingent-liability", "Glossary", "Aa", "a cost the government may have to bear only if a future event happens, such as a guarantee being called. the risk management unit assesses this exposure."], ["PPP glossary", "Cure period", "ppp-glossary.html#cure-period", "Glossary", "Aa", "the time a party in breach is given, after a notice of breach, to put things right before the contract can be terminated."], ["PPP glossary", "Design–Build–Finance–Operate–Transfer (DBFOT)", "ppp-glossary.html#design-build-finance-operate-transfer-dbfot", "Glossary", "Aa", "a fuller ppp model in which the private partner also designs and finances the asset before transferring it at the end of the term."], ["PPP glossary", "Encumbrance", "ppp-glossary.html#encumbrance", "Glossary", "Aa", "a mortgage, charge or other right over an asset that limits its free transfer. project assets must come back to the public side free of encumbrances."], ["PPP glossary", "Expression of Interest (EOI)", "ppp-glossary.html#expression-of-interest-eoi", "Glossary", "Aa", "an early invitation for interested parties to come forward, often used to shortlist bidders before a request for proposals is issued."], ["PPP glossary", "Financial close", "ppp-glossary.html#financial-close", "Glossary", "Aa", "the point at which all financing agreements are signed and their conditions met, so the project can draw down funds."], ["PPP glossary", "Force majeure", "ppp-glossary.html#force-majeure", "Glossary", "Aa", "extraordinary events beyond the parties' control that excuse performance. under the act it is a ground for termination where both parties agree."], ["PPP glossary", "Handback", "ppp-glossary.html#handback", "Glossary", "Aa", "the return of project assets to the public side at the end of the contract, usually in a condition the contract specifies."], ["PPP glossary", "Implementing Agency", "ppp-glossary.html#implementing-agency", "Glossary", "Aa", "the government department or body that identifies, develops, procures, contracts and monitors a ppp project."], ["PPP glossary", "International commercial arbitration", "ppp-glossary.html#international-commercial-arbitration", "Glossary", "Aa", "settling a dispute before arbitrators at an agreed seat instead of in national courts. under the act it is open, with government approval, where there is foreign equity or foreign debt."], ["PPP glossary", "Private Partner", "ppp-glossary.html#private-partner", "Glossary", "Aa", "the private company that contracts with the public side to deliver a ppp project."], ["PPP glossary", "Project Development Facility", "ppp-glossary.html#project-development-facility", "Glossary", "Aa", "a fund that pays for preparing projects, such as studies and bidding documents, with the costs later reimbursed by the private partner."], ["PPP glossary", "Public-private partnership (PPP)", "ppp-glossary.html#public-private-partnership-ppp", "Glossary", "Aa", "a long-term contract in which a private party delivers a public asset or service and carries a real share of the risk, paid through user charges, government payments or both."], ["PPP glossary", "Public disclosure", "ppp-glossary.html#public-disclosure", "Glossary", "Aa", "the rule that ppp contracts and related documents are public, subject to the authority's power to withhold material with written reasons."], ["PPP glossary", "Renegotiation", "ppp-glossary.html#renegotiation", "Glossary", "Aa", "reopening contract terms. under the act the authority may allow it, with written reasons, where unforeseeable events beyond the parties' control make the contract impossible to perform."], ["PPP glossary", "Request for Proposals (RFP)", "ppp-glossary.html#request-for-proposals-rfp", "Glossary", "Aa", "the main bidding document. it describes the project, the draft contract and the way bids will be evaluated."], ["PPP glossary", "Risk allocation", "ppp-glossary.html#risk-allocation", "Glossary", "Aa", "how a contract divides risks, such as construction, demand and changes in law, between the parties. the usual aim is to give each risk to the party best able to manage it."], ["PPP glossary", "Special purpose vehicle (SPV)", "ppp-glossary.html#special-purpose-vehicle-spv", "Glossary", "Aa", "a company set up only to carry out one project. it holds the ppp contract and raises the project's financing."], ["PPP glossary", "Standby letter of credit", "ppp-glossary.html#standby-letter-of-credit", "Glossary", "Aa", "a bank's promise to pay if its client does not. the act lists it as a form of project support that needs government approval."], ["PPP glossary", "Step-in rights", "ppp-glossary.html#step-in-rights", "Glossary", "Aa", "contract rights that let lenders, or the public side, take over or replace a failing operator before the contract is terminated."], ["PPP glossary", "Transaction adviser", "ppp-glossary.html#transaction-adviser", "Glossary", "Aa", "an adviser hired to structure a project and run its procurement. the government may set how transaction advisers are selected."], ["PPP glossary", "Unsolicited proposal", "ppp-glossary.html#unsolicited-proposal", "Glossary", "Aa", "a project idea put forward by a private party on its own initiative. under the act, any resulting contract must still be awarded through competition."], ["PPP glossary", "User fee", "ppp-glossary.html#user-fee", "Glossary", "Aa", "a charge paid by the people who use an asset, such as a toll. the authority's functions include levying user fees."], ["PPP glossary", "Value for money", "ppp-glossary.html#value-for-money", "Glossary", "Aa", "the test of whether delivering a project as a ppp gives the public a better result for its cost than other ways of delivering it."], ["PPP glossary", "Viability gap funding (VGF)", "ppp-glossary.html#viability-gap-funding-vgf", "Glossary", "Aa", "public support for a project that is socially or economically justified but not financially viable on its own revenues."], ["Punjab PPP Act 2025", "Short title, extent, applicability and commencement", "punjab-ppp-act-2025.html#s1", "Section 1", "1", "covers whole punjab applies projects there effect once"], ["Punjab PPP Act 2025", "Definitions", "punjab-ppp-act-2025.html#s2", "Section 2", "2", "terms including public private partnership partner implementing agency contract viability fund project development facility value money practice later duties depend these definitions check before reading other section"], ["Punjab PPP Act 2025", "Authority", "punjab-ppp-act-2025.html#s3", "Section 3", "3", "establishes punjab authority corporate based lahore contract property sued"], ["Punjab PPP Act 2025", "Composition of the Authority", "punjab-ppp-act-2025.html#s4", "Section 4", "4", "chaired chief minister planning development chairperson members include chairman p&amp;d board finance secretaries nominees nominated speaker woman three private-sector experts two-year terms member secretary"], ["Punjab PPP Act 2025", "Meetings", "punjab-ppp-act-2025.html#s5", "Section 5", "5", "authority meets least every months members quorum urgent matters decided circulation member objected within hours treated agreeing"], ["Punjab PPP Act 2025", "Functions of the Authority", "punjab-ppp-act-2025.html#s6", "Section 6", "6", "list advising government approving projects managing funds appointing advisers levying fees imposing penalties acquiring property raising finance"], ["Punjab PPP Act 2025", "Chief Executive Officer", "punjab-ppp-act-2025.html#s7", "Section 7", "7", "appointed government criteria authority operations accounts civil servant bs-19 above transferred post"], ["Punjab PPP Act 2025", "Staff", "punjab-ppp-act-2025.html#s8", "Section 8", "8", "authority hires staff civil servants count public acting under"], ["Punjab PPP Act 2025", "Transfer of employees", "punjab-ppp-act-2025.html#s9", "Section 9", "9", "government employees placed authority recalled"], ["Punjab PPP Act 2025", "PPP Working Parties", "punjab-ppp-act-2025.html#s10", "Section 10", "10", "government working parties provincial departmental divisional district level within limits rules"], ["Punjab PPP Act 2025", "Risk Management Unit", "punjab-ppp-act-2025.html#s11", "Section 11", "11", "finance department guards public purse writes guidelines assesses project's fiscal exposure allocation practice expect guarantees subsidies contingent liabilities examined before approval"], ["Punjab PPP Act 2025", "Functions of an Implementing Agency", "punjab-ppp-act-2025.html#s12", "Section 12", "12", "agency identifies develops procures contracts monitors projects project contract unless otherwise dedicated node"], ["Punjab PPP Act 2025", "Transparency, efficiency and economy", "punjab-ppp-act-2025.html#s13", "Section 13", "13", "every project deliver value money contracts awarded through competition unless provides otherwise"], ["Punjab PPP Act 2025", "Annual business plan", "punjab-ppp-act-2025.html#s14", "Section 14", "14", "authority prepares annual business plan approved government publishes practice first place coming project pipeline"], ["Punjab PPP Act 2025", "Powers to approve a Project", "punjab-ppp-act-2025.html#s15", "Section 15", "15", "authority approve project without financial limit approval needs further government sign-off implementing agency still complete every other legal procedural step"], ["Punjab PPP Act 2025", "Project support", "punjab-ppp-act-2025.html#s16", "Section 16", "16", "lists support government project viable concessions subsidies guarantees standby letters credit exemptions tax-rate protection approval federal taxes"], ["Punjab PPP Act 2025", "Unsolicited Proposal", "punjab-ppp-act-2025.html#s17", "Section 17", "17", "private party forward project idea contract results still awarded through competition rules prescribe practice putting proposal direct award check advantage original proponent bidding"], ["Punjab PPP Act 2025", "Transfer of rights", "punjab-ppp-act-2025.html#s18", "Section 18", "18", "during contract project assets private partner provides years needs approval before pledging lenders public encumbrances practice lenders' security packages designed around requirement"], ["Punjab PPP Act 2025", "No compensation for undisclosed risks", "punjab-ppp-act-2025.html#s19", "Section 19", "19", "agency disclose known risks bidding documents liability arises specified"], ["Punjab PPP Act 2025", "Renegotiation", "punjab-ppp-act-2025.html#s20", "Section 20", "20", "where unforeseeable circumstances beyond parties' control contract impossible perform authority allow renegotiation giving reasons writing practice impossibility caused events nobody could foresee bargain become profitable record because written"], ["Punjab PPP Act 2025", "Restriction on alternate funding", "punjab-ppp-act-2025.html#s21", "Section 21", "21", "project approved cannot through unless authority decides otherwise"], ["Punjab PPP Act 2025", "Environmental compliance", "punjab-ppp-act-2025.html#s22", "Section 22", "22", "every project everything comply environmental standards"], ["Punjab PPP Act 2025", "Allocation of budget", "punjab-ppp-act-2025.html#s23", "Section 23", "23", "government authority's funds least before share sector's development portfolio delivered ppps"], ["Punjab PPP Act 2025", "Authority Fund", "punjab-ppp-act-2025.html#s24", "Section 24", "24", "funded government grants loans payments private partners investment income authority's running costs"], ["Punjab PPP Act 2025", "Viability Gap Fund", "punjab-ppp-act-2025.html#s25", "Section 25", "25", "supports projects justified socially economically viable financially receive money government other governments international agencies topped practice fills between worthwhile project costs revenues carry check rules eligibility support given"], ["Punjab PPP Act 2025", "Project Development Facility", "punjab-ppp-act-2025.html#s26", "Section 26", "26", "project preparation proposals bidding documents private partner reimburses these costs before commercial operations begin practice bidders should price reimbursement their financial model"], ["Punjab PPP Act 2025", "Budget and accounts", "punjab-ppp-act-2025.html#s27", "Section 27", "27", "authority keeps proper accounts annual statements cannot spend outside budget without prior approval"], ["Punjab PPP Act 2025", "Audit", "punjab-ppp-act-2025.html#s28", "Section 28", "28", "auditor general pakistan audits authority every year appoint chartered accountants audit findings"], ["Punjab PPP Act 2025", "Tax exemption power", "punjab-ppp-act-2025.html#s29", "Section 29", "29", "government exempt projects provincial taxes grant other waivers"], ["Punjab PPP Act 2025", "Power to make rules", "punjab-ppp-act-2025.html#s30", "Section 30", "30", "government makes rules notification gazette punjab under section"], ["Punjab PPP Act 2025", "Power to frame regulations", "punjab-ppp-act-2025.html#s31", "Section 31", "31", "authority regulations consistent rules"], ["Punjab PPP Act 2025", "Advisory services", "punjab-ppp-act-2025.html#s32", "Section 32", "32", "authority advise other bodies charge doing"], ["Punjab PPP Act 2025", "Selection procedures", "punjab-ppp-act-2025.html#s33", "Section 33", "33", "notwithstanding other laws government procedure selecting private partners transaction advisers international financial institutions"], ["Punjab PPP Act 2025", "Conflict of interest", "punjab-ppp-act-2025.html#s34", "Section 34", "34", "members officers profit their position disclose record conflicts including those family associates consultant project cannot"], ["Punjab PPP Act 2025", "Dispute resolution", "punjab-ppp-act-2025.html#s35", "Section 35", "35", "disputes decided under pakistani including arbitration 1940 contract chooses where there foreign equity debt provide international commercial agreed seat government approval practice investors lenders should before financial close"], ["Punjab PPP Act 2025", "Termination", "punjab-ppp-act-2025.html#s36", "Section 36", "36", "contract after notice breach period termination grounds default either side government public interest compensation force majeure where parties agree practice contract's periods should follow sequence public-interest fixed itself"], ["Punjab PPP Act 2025", "Land acquisition", "punjab-ppp-act-2025.html#s37", "Section 37", "37", "authority acquires treated acquired public purpose under acquisition 1894"], ["Punjab PPP Act 2025", "Ejecting occupants", "punjab-ppp-act-2025.html#s38", "Section 38", "38", "authority summarily remove unauthorised occupants structures police needed recover cost"], ["Punjab PPP Act 2025", "Recovery of dues", "punjab-ppp-act-2025.html#s39", "Section 39", "39", "private partner recovered arrears revenue authority designate collector this"], ["Punjab PPP Act 2025", "Rewards", "punjab-ppp-act-2025.html#s40", "Section 40", "40", "authority reward exceptional contributions fund"], ["Punjab PPP Act 2025", "Obligation to provide information", "punjab-ppp-act-2025.html#s41", "Section 41", "41", "authority require entity information needed policy enforcement respond promptly"], ["Punjab PPP Act 2025", "Information from Private Partners", "punjab-ppp-act-2025.html#s42", "Section 42", "42", "authorised officials inspect demand reports private partner fails comply penalties imposed"], ["Punjab PPP Act 2025", "Public disclosure", "punjab-ppp-act-2025.html#s43", "Section 43", "43", "contracts related documents public anyone interested obtain copies prescribed authority withhold document giving written reasons practice parties should assume their contract published commercially sensitive material early"], ["Punjab PPP Act 2025", "Public servants", "punjab-ppp-act-2025.html#s44", "Section 44", "44", "chairperson members public servants acting under"], ["Punjab PPP Act 2025", "Immunity", "punjab-ppp-act-2025.html#s45", "Section 45", "45", "proceedings against authority people anything faith under"], ["Punjab PPP Act 2025", "Prior consent for legal action", "punjab-ppp-act-2025.html#s46", "Section 46", "46", "government agencies authority's written consent before taking action against members officials official acts inquiry committee decides whether there prima facie case decision final"], ["Punjab PPP Act 2025", "Overriding effect", "punjab-ppp-act-2025.html#s47", "Section 47", "47", "projects prevails other laws"], ["Punjab PPP Act 2025", "Removal of difficulties", "punjab-ppp-act-2025.html#s48", "Section 48", "48", "government orders consistent resolve problems applying"], ["Punjab PPP Act 2025", "Repeal and savings", "punjab-ppp-act-2025.html#s49", "Section 49", "49", "repeals punjab saves anything done contracted started under abolished staff assets authority"]];
+const D=[["Sections", "About", "#about", "Who I am", "A"], ["Sections", "Now", "#now", "What I'm working on", "N"], ["Sections", "Work", "#work", "Practice, numbers and matters", "W", "matters first women bank privatisation p4a experience"], ["Sections", "From idea to handback", "#lifecycle", "Where the legal work sits in a PPP", "PPP", "design build finance operate transfer lifecycle"], ["Sections", "Built together (film)", "#world", "Eight PPP landmarks in 72 seconds", "▶", "film video world projects portfolio channel tunnel millau istanbul airport hyderabad metro noor confederation vasco rio"], ["Sections", "The PPP portfolio", "#pf-l", "Eleven projects, eleven countries", "11", "portfolio projects thar queen alia adelaide hospital"], ["Sections", "Insights", "#insights", "Notes on the PPP Act", "I", "arbitration unsolicited disclosure notes articles writing"], ["Sections", "Academics", "#academics", "LLM, Bar course and LLB", "Ac", "education university merits city st georges"], ["Sections", "Journey", "#journey", "Timeline from 2017", "J"], ["Sections", "Beyond law", "#beyond", "Debate, diplomacy, service", "B"], ["Sections", "Berkeley", "#berkeley", "Best Delegate, aged 15", "UC"], ["Sections", "Play Obiter", "#play", "The daily legal trivia game", "▶"], ["Sections", "Contact", "#contact", "Get in touch", "@"], ["Actions", "Copy email address", "copy", "", "⧉"], ["Actions", "Email me", "mail", "Opens your mail app", "✉"], ["Actions", "Connect on LinkedIn", "https://www.linkedin.com/in/armannazirchaudhry", "in/armannazirchaudhry", "in"], ["Actions", "Save contact card", "arman-nazir-chaudhry.vcf", "Download .vcf", "+"], ["Actions", "Open the PPP Act guide", "punjab-ppp-act-2025.html", "All 49 sections", "§"], ["Actions", "PPP glossary", "ppp-glossary.html", "31 terms in plain English", "Aa", "definitions terms words dictionary"], ["Actions", "Now page", "now.html", "What I am working on", "N", "now current"], ["Actions", "PPP Act guide in Urdu", "punjab-ppp-act-2025-ur.html", "اردو میں", "ار", "urdu translation"], ["PPP glossary", "Addendum", "ppp-glossary.html#addendum", "Glossary", "Aa", "a formal change or clarification to bidding documents, issued during the bidding period and binding on every bidder."], ["PPP glossary", "Availability payment", "ppp-glossary.html#availability-payment", "Glossary", "Aa", "a regular payment from the public side to the private partner for keeping an asset available to an agreed standard, instead of, or as well as, charges paid by users."], ["PPP glossary", "Bid security", "ppp-glossary.html#bid-security", "Glossary", "Aa", "a guarantee or deposit that shows a bid is serious. it can be forfeited if the bidder withdraws its bid or refuses to sign the contract."], ["PPP glossary", "Build–Operate–Transfer (BOT)", "ppp-glossary.html#build-operate-transfer-bot", "Glossary", "Aa", "a ppp model in which the private partner builds an asset, runs it for a fixed term and then transfers it to the public side."], ["PPP glossary", "Commercial operations date", "ppp-glossary.html#commercial-operations-date", "Glossary", "Aa", "the date a project begins operating commercially. under the act, the private partner reimburses project development costs before commercial operations begin."], ["PPP glossary", "Concession", "ppp-glossary.html#concession", "Glossary", "Aa", "the right given to a private partner to build or run a public asset, and earn from it, for a set term."], ["PPP glossary", "Contingent liability", "ppp-glossary.html#contingent-liability", "Glossary", "Aa", "a cost the government may have to bear only if a future event happens, such as a guarantee being called. the risk management unit assesses this exposure."], ["PPP glossary", "Cure period", "ppp-glossary.html#cure-period", "Glossary", "Aa", "the time a party in breach is given, after a notice of breach, to put things right before the contract can be terminated."], ["PPP glossary", "Design–Build–Finance–Operate–Transfer (DBFOT)", "ppp-glossary.html#design-build-finance-operate-transfer-dbfot", "Glossary", "Aa", "a fuller ppp model in which the private partner also designs and finances the asset before transferring it at the end of the term."], ["PPP glossary", "Encumbrance", "ppp-glossary.html#encumbrance", "Glossary", "Aa", "a mortgage, charge or other right over an asset that limits its free transfer. project assets must come back to the public side free of encumbrances."], ["PPP glossary", "Expression of Interest (EOI)", "ppp-glossary.html#expression-of-interest-eoi", "Glossary", "Aa", "an early invitation for interested parties to come forward, often used to shortlist bidders before a request for proposals is issued."], ["PPP glossary", "Financial close", "ppp-glossary.html#financial-close", "Glossary", "Aa", "the point at which all financing agreements are signed and their conditions met, so the project can draw down funds."], ["PPP glossary", "Force majeure", "ppp-glossary.html#force-majeure", "Glossary", "Aa", "extraordinary events beyond the parties' control that excuse performance. under the act it is a ground for termination where both parties agree."], ["PPP glossary", "Handback", "ppp-glossary.html#handback", "Glossary", "Aa", "the return of project assets to the public side at the end of the contract, usually in a condition the contract specifies."], ["PPP glossary", "Implementing Agency", "ppp-glossary.html#implementing-agency", "Glossary", "Aa", "the government department or body that identifies, develops, procures, contracts and monitors a ppp project."], ["PPP glossary", "International commercial arbitration", "ppp-glossary.html#international-commercial-arbitration", "Glossary", "Aa", "settling a dispute before arbitrators at an agreed seat instead of in national courts. under the act it is open, with government approval, where there is foreign equity or foreign debt."], ["PPP glossary", "Private Partner", "ppp-glossary.html#private-partner", "Glossary", "Aa", "the private company that contracts with the public side to deliver a ppp project."], ["PPP glossary", "Project Development Facility", "ppp-glossary.html#project-development-facility", "Glossary", "Aa", "a fund that pays for preparing projects, such as studies and bidding documents, with the costs later reimbursed by the private partner."], ["PPP glossary", "Public-private partnership (PPP)", "ppp-glossary.html#public-private-partnership-ppp", "Glossary", "Aa", "a long-term contract in which a private party delivers a public asset or service and carries a real share of the risk, paid through user charges, government payments or both."], ["PPP glossary", "Public disclosure", "ppp-glossary.html#public-disclosure", "Glossary", "Aa", "the rule that ppp contracts and related documents are public, subject to the authority's power to withhold material with written reasons."], ["PPP glossary", "Renegotiation", "ppp-glossary.html#renegotiation", "Glossary", "Aa", "reopening contract terms. under the act the authority may allow it, with written reasons, where unforeseeable events beyond the parties' control make the contract impossible to perform."], ["PPP glossary", "Request for Proposals (RFP)", "ppp-glossary.html#request-for-proposals-rfp", "Glossary", "Aa", "the main bidding document. it describes the project, the draft contract and the way bids will be evaluated."], ["PPP glossary", "Risk allocation", "ppp-glossary.html#risk-allocation", "Glossary", "Aa", "how a contract divides risks, such as construction, demand and changes in law, between the parties. the usual aim is to give each risk to the party best able to manage it."], ["PPP glossary", "Special purpose vehicle (SPV)", "ppp-glossary.html#special-purpose-vehicle-spv", "Glossary", "Aa", "a company set up only to carry out one project. it holds the ppp contract and raises the project's financing."], ["PPP glossary", "Standby letter of credit", "ppp-glossary.html#standby-letter-of-credit", "Glossary", "Aa", "a bank's promise to pay if its client does not. the act lists it as a form of project support that needs government approval."], ["PPP glossary", "Step-in rights", "ppp-glossary.html#step-in-rights", "Glossary", "Aa", "contract rights that let lenders, or the public side, take over or replace a failing operator before the contract is terminated."], ["PPP glossary", "Transaction adviser", "ppp-glossary.html#transaction-adviser", "Glossary", "Aa", "an adviser hired to structure a project and run its procurement. the government may set how transaction advisers are selected."], ["PPP glossary", "Unsolicited proposal", "ppp-glossary.html#unsolicited-proposal", "Glossary", "Aa", "a project idea put forward by a private party on its own initiative. under the act, any resulting contract must still be awarded through competition."], ["PPP glossary", "User fee", "ppp-glossary.html#user-fee", "Glossary", "Aa", "a charge paid by the people who use an asset, such as a toll. the authority's functions include levying user fees."], ["PPP glossary", "Value for money", "ppp-glossary.html#value-for-money", "Glossary", "Aa", "the test of whether delivering a project as a ppp gives the public a better result for its cost than other ways of delivering it."], ["PPP glossary", "Viability gap funding (VGF)", "ppp-glossary.html#viability-gap-funding-vgf", "Glossary", "Aa", "public support for a project that is socially or economically justified but not financially viable on its own revenues."], ["Punjab PPP Act 2025", "Short title, extent, applicability and commencement", "punjab-ppp-act-2025.html#s1", "Section 1", "1", "covers whole punjab applies projects there effect once"], ["Punjab PPP Act 2025", "Definitions", "punjab-ppp-act-2025.html#s2", "Section 2", "2", "terms including public private partnership partner implementing agency contract viability fund project development facility value money practice later duties depend these definitions check before reading other section"], ["Punjab PPP Act 2025", "Authority", "punjab-ppp-act-2025.html#s3", "Section 3", "3", "establishes punjab authority corporate based lahore contract property sued"], ["Punjab PPP Act 2025", "Composition of the Authority", "punjab-ppp-act-2025.html#s4", "Section 4", "4", "chaired chief minister planning development chairperson members include chairman p&amp;d board finance secretaries nominees nominated speaker woman three private-sector experts two-year terms member secretary"], ["Punjab PPP Act 2025", "Meetings", "punjab-ppp-act-2025.html#s5", "Section 5", "5", "authority meets least every months members quorum urgent matters decided circulation member objected within hours treated agreeing"], ["Punjab PPP Act 2025", "Functions of the Authority", "punjab-ppp-act-2025.html#s6", "Section 6", "6", "list advising government approving projects managing funds appointing advisers levying fees imposing penalties acquiring property raising finance"], ["Punjab PPP Act 2025", "Chief Executive Officer", "punjab-ppp-act-2025.html#s7", "Section 7", "7", "appointed government criteria authority operations accounts civil servant bs-19 above transferred post"], ["Punjab PPP Act 2025", "Staff", "punjab-ppp-act-2025.html#s8", "Section 8", "8", "authority hires staff civil servants count public acting under"], ["Punjab PPP Act 2025", "Transfer of employees", "punjab-ppp-act-2025.html#s9", "Section 9", "9", "government employees placed authority recalled"], ["Punjab PPP Act 2025", "PPP Working Parties", "punjab-ppp-act-2025.html#s10", "Section 10", "10", "government working parties provincial departmental divisional district level within limits rules"], ["Punjab PPP Act 2025", "Risk Management Unit", "punjab-ppp-act-2025.html#s11", "Section 11", "11", "finance department guards public purse writes guidelines assesses project's fiscal exposure allocation practice expect guarantees subsidies contingent liabilities examined before approval"], ["Punjab PPP Act 2025", "Functions of an Implementing Agency", "punjab-ppp-act-2025.html#s12", "Section 12", "12", "agency identifies develops procures contracts monitors projects project contract unless otherwise dedicated node"], ["Punjab PPP Act 2025", "Transparency, efficiency and economy", "punjab-ppp-act-2025.html#s13", "Section 13", "13", "every project deliver value money contracts awarded through competition unless provides otherwise"], ["Punjab PPP Act 2025", "Annual business plan", "punjab-ppp-act-2025.html#s14", "Section 14", "14", "authority prepares annual business plan approved government publishes practice first place coming project pipeline"], ["Punjab PPP Act 2025", "Powers to approve a Project", "punjab-ppp-act-2025.html#s15", "Section 15", "15", "authority approve project without financial limit approval needs further government sign-off implementing agency still complete every other legal procedural step"], ["Punjab PPP Act 2025", "Project support", "punjab-ppp-act-2025.html#s16", "Section 16", "16", "lists support government project viable concessions subsidies guarantees standby letters credit exemptions tax-rate protection approval federal taxes"], ["Punjab PPP Act 2025", "Unsolicited Proposal", "punjab-ppp-act-2025.html#s17", "Section 17", "17", "private party forward project idea contract results still awarded through competition rules prescribe practice putting proposal direct award check advantage original proponent bidding"], ["Punjab PPP Act 2025", "Transfer of rights", "punjab-ppp-act-2025.html#s18", "Section 18", "18", "during contract project assets private partner provides years needs approval before pledging lenders public encumbrances practice lenders' security packages designed around requirement"], ["Punjab PPP Act 2025", "No compensation for undisclosed risks", "punjab-ppp-act-2025.html#s19", "Section 19", "19", "agency disclose known risks bidding documents liability arises specified"], ["Punjab PPP Act 2025", "Renegotiation", "punjab-ppp-act-2025.html#s20", "Section 20", "20", "where unforeseeable circumstances beyond parties' control contract impossible perform authority allow renegotiation giving reasons writing practice impossibility caused events nobody could foresee bargain become profitable record because written"], ["Punjab PPP Act 2025", "Restriction on alternate funding", "punjab-ppp-act-2025.html#s21", "Section 21", "21", "project approved cannot through unless authority decides otherwise"], ["Punjab PPP Act 2025", "Environmental compliance", "punjab-ppp-act-2025.html#s22", "Section 22", "22", "every project everything comply environmental standards"], ["Punjab PPP Act 2025", "Allocation of budget", "punjab-ppp-act-2025.html#s23", "Section 23", "23", "government authority's funds least before share sector's development portfolio delivered ppps"], ["Punjab PPP Act 2025", "Authority Fund", "punjab-ppp-act-2025.html#s24", "Section 24", "24", "funded government grants loans payments private partners investment income authority's running costs"], ["Punjab PPP Act 2025", "Viability Gap Fund", "punjab-ppp-act-2025.html#s25", "Section 25", "25", "supports projects justified socially economically viable financially receive money government other governments international agencies topped practice fills between worthwhile project costs revenues carry check rules eligibility support given"], ["Punjab PPP Act 2025", "Project Development Facility", "punjab-ppp-act-2025.html#s26", "Section 26", "26", "project preparation proposals bidding documents private partner reimburses these costs before commercial operations begin practice bidders should price reimbursement their financial model"], ["Punjab PPP Act 2025", "Budget and accounts", "punjab-ppp-act-2025.html#s27", "Section 27", "27", "authority keeps proper accounts annual statements cannot spend outside budget without prior approval"], ["Punjab PPP Act 2025", "Audit", "punjab-ppp-act-2025.html#s28", "Section 28", "28", "auditor general pakistan audits authority every year appoint chartered accountants audit findings"], ["Punjab PPP Act 2025", "Tax exemption power", "punjab-ppp-act-2025.html#s29", "Section 29", "29", "government exempt projects provincial taxes grant other waivers"], ["Punjab PPP Act 2025", "Power to make rules", "punjab-ppp-act-2025.html#s30", "Section 30", "30", "government makes rules notification gazette punjab under section"], ["Punjab PPP Act 2025", "Power to frame regulations", "punjab-ppp-act-2025.html#s31", "Section 31", "31", "authority regulations consistent rules"], ["Punjab PPP Act 2025", "Advisory services", "punjab-ppp-act-2025.html#s32", "Section 32", "32", "authority advise other bodies charge doing"], ["Punjab PPP Act 2025", "Selection procedures", "punjab-ppp-act-2025.html#s33", "Section 33", "33", "notwithstanding other laws government procedure selecting private partners transaction advisers international financial institutions"], ["Punjab PPP Act 2025", "Conflict of interest", "punjab-ppp-act-2025.html#s34", "Section 34", "34", "members officers profit their position disclose record conflicts including those family associates consultant project cannot"], ["Punjab PPP Act 2025", "Dispute resolution", "punjab-ppp-act-2025.html#s35", "Section 35", "35", "disputes decided under pakistani including arbitration 1940 contract chooses where there foreign equity debt provide international commercial agreed seat government approval practice investors lenders should before financial close"], ["Punjab PPP Act 2025", "Termination", "punjab-ppp-act-2025.html#s36", "Section 36", "36", "contract after notice breach period termination grounds default either side government public interest compensation force majeure where parties agree practice contract's periods should follow sequence public-interest fixed itself"], ["Punjab PPP Act 2025", "Land acquisition", "punjab-ppp-act-2025.html#s37", "Section 37", "37", "authority acquires treated acquired public purpose under acquisition 1894"], ["Punjab PPP Act 2025", "Ejecting occupants", "punjab-ppp-act-2025.html#s38", "Section 38", "38", "authority summarily remove unauthorised occupants structures police needed recover cost"], ["Punjab PPP Act 2025", "Recovery of dues", "punjab-ppp-act-2025.html#s39", "Section 39", "39", "private partner recovered arrears revenue authority designate collector this"], ["Punjab PPP Act 2025", "Rewards", "punjab-ppp-act-2025.html#s40", "Section 40", "40", "authority reward exceptional contributions fund"], ["Punjab PPP Act 2025", "Obligation to provide information", "punjab-ppp-act-2025.html#s41", "Section 41", "41", "authority require entity information needed policy enforcement respond promptly"], ["Punjab PPP Act 2025", "Information from Private Partners", "punjab-ppp-act-2025.html#s42", "Section 42", "42", "authorised officials inspect demand reports private partner fails comply penalties imposed"], ["Punjab PPP Act 2025", "Public disclosure", "punjab-ppp-act-2025.html#s43", "Section 43", "43", "contracts related documents public anyone interested obtain copies prescribed authority withhold document giving written reasons practice parties should assume their contract published commercially sensitive material early"], ["Punjab PPP Act 2025", "Public servants", "punjab-ppp-act-2025.html#s44", "Section 44", "44", "chairperson members public servants acting under"], ["Punjab PPP Act 2025", "Immunity", "punjab-ppp-act-2025.html#s45", "Section 45", "45", "proceedings against authority people anything faith under"], ["Punjab PPP Act 2025", "Prior consent for legal action", "punjab-ppp-act-2025.html#s46", "Section 46", "46", "government agencies authority's written consent before taking action against members officials official acts inquiry committee decides whether there prima facie case decision final"], ["Punjab PPP Act 2025", "Overriding effect", "punjab-ppp-act-2025.html#s47", "Section 47", "47", "projects prevails other laws"], ["Punjab PPP Act 2025", "Removal of difficulties", "punjab-ppp-act-2025.html#s48", "Section 48", "48", "government orders consistent resolve problems applying"], ["Punjab PPP Act 2025", "Repeal and savings", "punjab-ppp-act-2025.html#s49", "Section 49", "49", "repeals punjab saves anything done contracted started under abolished staff assets authority"]];
 const ml=document.querySelector('a[href^="mailto:"]');
 const EM=ml?ml.getAttribute('href').slice(7).split('?')[0]:'';
 D.forEach(it=>{if(it[2]==='copy')it[3]=EM;if(it[2]==='mail')it[2]=ml?ml.getAttribute('href'):'#contact'});
@@ -1010,5 +1310,62 @@ box.addEventListener('mousedown',e=>{if(e.target===box)close()});
 }
 
 </script>
+<style>
+@media (hover:hover) and (pointer:fine){
+ html.cc,html.cc *{cursor:none!important}
+ html.cc input,html.cc textarea,html.cc [contenteditable]{cursor:text!important}
+}
+.cur-d,.cur-r{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
+.cur-d{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;mix-blend-mode:difference;transition:opacity .2s,width .25s,height .25s,margin .25s}
+.cur-r{width:38px;height:38px;margin:-19px 0 0 -19px;box-sizing:border-box;border:1.5px solid #fff;mix-blend-mode:difference;display:grid;place-items:center;transition:opacity .25s,width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),margin .4s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s}
+.cur-r span{font:600 11px/1 Inter,-apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
+html.cc-on .cur-d,html.cc-on .cur-r{opacity:1}
+.cur-r.lnk{width:58px;height:58px;margin:-29px 0 0 -29px;background:#fff}
+.cur-r.lnk+.cur-d,.cur-d.lnk{width:0;height:0;margin:0}
+.cur-r.lbl{width:88px;height:88px;margin:-44px 0 0 -44px;background:#fff;mix-blend-mode:normal;border-color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.cur-r.lbl span{opacity:1}
+.cur-r.txt,.cur-d.txt{opacity:0!important}
+.cur-r.down{width:30px;height:30px;margin:-15px 0 0 -15px}
+@media (prefers-reduced-motion:reduce){.cur-r{transition:opacity .2s}}
+@view-transition{navigation:auto}
+nav{view-transition-name:site-nav}
+::view-transition-old(root){animation:vt-o .28s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-i .45s cubic-bezier(0,0,.2,1) both}
+@keyframes vt-o{to{opacity:0;transform:translateY(-12px)}}
+@keyframes vt-i{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<script>
+(function(){
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,H=document.documentElement;
+ var r=document.createElement('div'),d=document.createElement('div'),lab=document.createElement('span');
+ r.className='cur-r';d.className='cur-d';r.appendChild(lab);r.setAttribute('aria-hidden','true');d.setAttribute('aria-hidden','true');
+ document.body.appendChild(r);document.body.appendChild(d);H.classList.add('cc');
+ var mx=-100,my=-100,rx=-100,ry=-100,raf=0,mode='';
+ function set(m,t){if(m===mode&&lab.textContent===(t||''))return;mode=m;r.className='cur-r'+(m?' '+m:'');d.className='cur-d'+(m==='lnk'||m==='lbl'?' lnk':m==='txt'?' txt':'');lab.textContent=t||''}
+ function tick(){var k=reduce?1:.2;rx+=(mx-rx)*k;ry+=(my-ry)*k;r.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0)';d.style.transform='translate3d('+mx+'px,'+my+'px,0)';raf=(Math.abs(mx-rx)+Math.abs(my-ry)>.3)?requestAnimationFrame(tick):0}
+ addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!H.classList.contains('cc-on')){H.classList.add('cc-on');rx=mx;ry=my}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+ document.addEventListener('mouseover',function(e){var el=e.target;if(!el.closest)return;
+  var lb=el.closest('[data-cursor]');if(lb&&!el.closest('.fc,a,button:not(.big)')){set('lbl',lb.dataset.cursor);return}
+  if(el.closest('input,textarea,select,[contenteditable]')){set('txt');return}
+  if(el.closest('a,button,[role=button],summary,label,.pf li[data-ch]')){set('lnk');return}
+  set('')});
+ document.addEventListener('mouseleave',function(){H.classList.remove('cc-on')});
+ addEventListener('blur',function(){H.classList.remove('cc-on')});
+ addEventListener('mousedown',function(){r.classList.add('down')});addEventListener('mouseup',function(){r.classList.remove('down')});
+ // keep the label in step when a film control changes it
+ new MutationObserver(function(){var lb=document.elementFromPoint(mx,my);lb=lb&&lb.closest&&lb.closest('[data-cursor]');if(lb&&mode==='lbl')lab.textContent=lb.dataset.cursor}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['data-cursor']});
+ // magnetic buttons
+ if(reduce)return;
+ [].forEach.call(document.querySelectorAll('.btn,nav .pill,.feat .go,.fm .big,.ttl a,.gbtn'),function(b){
+  b.addEventListener('mousemove',function(e){var q=b.getBoundingClientRect(),x=e.clientX-q.left-q.width/2,y=e.clientY-q.top-q.height/2;b.style.transform='translate('+(x*.22).toFixed(1)+'px,'+(y*.3).toFixed(1)+'px)';b.style.transition='transform .15s'});
+  b.addEventListener('mouseleave',function(){b.style.transform='';b.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)'})});
+})();
+</script>
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.vcf"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}
+</script>
+<script data-goatcounter="https://armannazirchaudhry.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -65,9 +65,10 @@ footer div{max-width:1080px;margin:0 auto}
 @media(max-width:600px){.s{grid-template-columns:44px minmax(0,1fr);gap:10px}.s .n{font-size:18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
-<nav><div><a class="me" href="./">Arman Nazir Chaudhry</a><a href="ppp-glossary.html">Glossary</a><a href="punjab-ppp-act-2025-ur.html" lang="ur" hreflang="ur">اردو</a><a href="./#insights">Insights</a><a href="./#matters">Work</a><a href="./#contact">Contact</a></div></nav>
+<nav><div><a class="me" href="./">Arman Nazir Chaudhry</a><a href="ppp-glossary.html">Glossary</a><a href="./#world">Projects</a><a href="punjab-ppp-act-2025-ur.html" lang="ur" hreflang="ur">اردو</a><a href="./#insights">Insights</a><a href="./#matters">Work</a><a href="./#contact">Contact</a></div></nav>
 
 <header><div class="wrap">
 <p class="k">Legislation guide</p>
@@ -167,5 +168,62 @@ footer div{max-width:1080px;margin:0 auto}
   });
 })();
 </script>
+<style>
+@media (hover:hover) and (pointer:fine){
+ html.cc,html.cc *{cursor:none!important}
+ html.cc input,html.cc textarea,html.cc [contenteditable]{cursor:text!important}
+}
+.cur-d,.cur-r{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
+.cur-d{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;mix-blend-mode:difference;transition:opacity .2s,width .25s,height .25s,margin .25s}
+.cur-r{width:38px;height:38px;margin:-19px 0 0 -19px;box-sizing:border-box;border:1.5px solid #fff;mix-blend-mode:difference;display:grid;place-items:center;transition:opacity .25s,width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),margin .4s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s}
+.cur-r span{font:600 11px/1 Inter,-apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
+html.cc-on .cur-d,html.cc-on .cur-r{opacity:1}
+.cur-r.lnk{width:58px;height:58px;margin:-29px 0 0 -29px;background:#fff}
+.cur-r.lnk+.cur-d,.cur-d.lnk{width:0;height:0;margin:0}
+.cur-r.lbl{width:88px;height:88px;margin:-44px 0 0 -44px;background:#fff;mix-blend-mode:normal;border-color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.cur-r.lbl span{opacity:1}
+.cur-r.txt,.cur-d.txt{opacity:0!important}
+.cur-r.down{width:30px;height:30px;margin:-15px 0 0 -15px}
+@media (prefers-reduced-motion:reduce){.cur-r{transition:opacity .2s}}
+@view-transition{navigation:auto}
+nav{view-transition-name:site-nav}
+::view-transition-old(root){animation:vt-o .28s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-i .45s cubic-bezier(0,0,.2,1) both}
+@keyframes vt-o{to{opacity:0;transform:translateY(-12px)}}
+@keyframes vt-i{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<script>
+(function(){
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,H=document.documentElement;
+ var r=document.createElement('div'),d=document.createElement('div'),lab=document.createElement('span');
+ r.className='cur-r';d.className='cur-d';r.appendChild(lab);r.setAttribute('aria-hidden','true');d.setAttribute('aria-hidden','true');
+ document.body.appendChild(r);document.body.appendChild(d);H.classList.add('cc');
+ var mx=-100,my=-100,rx=-100,ry=-100,raf=0,mode='';
+ function set(m,t){if(m===mode&&lab.textContent===(t||''))return;mode=m;r.className='cur-r'+(m?' '+m:'');d.className='cur-d'+(m==='lnk'||m==='lbl'?' lnk':m==='txt'?' txt':'');lab.textContent=t||''}
+ function tick(){var k=reduce?1:.2;rx+=(mx-rx)*k;ry+=(my-ry)*k;r.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0)';d.style.transform='translate3d('+mx+'px,'+my+'px,0)';raf=(Math.abs(mx-rx)+Math.abs(my-ry)>.3)?requestAnimationFrame(tick):0}
+ addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!H.classList.contains('cc-on')){H.classList.add('cc-on');rx=mx;ry=my}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+ document.addEventListener('mouseover',function(e){var el=e.target;if(!el.closest)return;
+  var lb=el.closest('[data-cursor]');if(lb&&!el.closest('.fc,a,button:not(.big)')){set('lbl',lb.dataset.cursor);return}
+  if(el.closest('input,textarea,select,[contenteditable]')){set('txt');return}
+  if(el.closest('a,button,[role=button],summary,label,.pf li[data-ch]')){set('lnk');return}
+  set('')});
+ document.addEventListener('mouseleave',function(){H.classList.remove('cc-on')});
+ addEventListener('blur',function(){H.classList.remove('cc-on')});
+ addEventListener('mousedown',function(){r.classList.add('down')});addEventListener('mouseup',function(){r.classList.remove('down')});
+ // keep the label in step when a film control changes it
+ new MutationObserver(function(){var lb=document.elementFromPoint(mx,my);lb=lb&&lb.closest&&lb.closest('[data-cursor]');if(lb&&mode==='lbl')lab.textContent=lb.dataset.cursor}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['data-cursor']});
+ // magnetic buttons
+ if(reduce)return;
+ [].forEach.call(document.querySelectorAll('.btn,nav .pill,.feat .go,.fm .big,.ttl a,.gbtn'),function(b){
+  b.addEventListener('mousemove',function(e){var q=b.getBoundingClientRect(),x=e.clientX-q.left-q.width/2,y=e.clientY-q.top-q.height/2;b.style.transform='translate('+(x*.22).toFixed(1)+'px,'+(y*.3).toFixed(1)+'px)';b.style.transition='transform .15s'});
+  b.addEventListener('mouseleave',function(){b.style.transform='';b.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)'})});
+})();
+</script>
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.vcf"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}
+</script>
+<script data-goatcounter="https://armannazirchaudhry.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+{
+ "name": "Arman Nazir Chaudhry",
+ "short_name": "Arman N. Chaudhry",
+ "description": "Advocate, Lahore. PPP and corporate law.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "minimal-ui",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "icons": [
+  {
+   "src": "favicon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

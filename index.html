@@ -41,6 +41,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .dark .lead{color:#a1a1a6}
 .center{text-align:center}.center .lead{margin-inline:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer .fl a{color:inherit}footer .fl a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -62,9 +63,9 @@ nav.open .h{display:block;flex:0 0 100%;order:9;font-size:17px;opacity:1;padding
 
 <style>
 .hero{background:#000;color:#f5f5f7;text-align:center;padding-bottom:0;padding-top:clamp(48px,6vw,88px);overflow:hidden}
-.hero .k{font-size:clamp(15px,1.5vw,19px);color:#86868b;margin:0 0 14px}
+.hero .k{font:400 clamp(15px,1.5vw,19px)/1.4 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#86868b;margin:0 0 14px}
 .hero .k b{color:#f5f5f7;font-weight:600}
-.hero h1{font-size:clamp(40px,5.8vw,76px);font-weight:600;letter-spacing:-.035em;max-width:17ch;margin:0 auto;background:linear-gradient(180deg,#fff 30%,#a1a1a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .hl{font-family:"Inter Tight",-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.05;font-size:clamp(40px,5.8vw,76px);font-weight:600;letter-spacing:-.035em;max-width:17ch;margin:0 auto;background:linear-gradient(180deg,#fff 30%,#a1a1a6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{color:#a1a1a6;margin:24px auto 0}
 .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .badges span{border:1px solid #3a3a3c;border-radius:980px;padding:7px 16px;font-size:14px;color:#d2d2d7}
@@ -78,8 +79,8 @@ nav.open .h{display:block;flex:0 0 100%;order:9;font-size:17px;opacity:1;padding
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 </style>
 <header class="band hero" id="top">
-  <p class="k rise"><b>Arman Nazir Chaudhry</b> · Advocate, Lahore · Member of Lincoln's Inn</p>
-  <h1 class="rise d1">The legal groundwork behind public-private partnerships.</h1>
+  <h1 class="k rise"><b>Arman Nazir Chaudhry</b> · Advocate, Lahore · Member of Lincoln's Inn</h1>
+  <p class="hl rise d1">The legal groundwork behind public-private partnerships.</p>
   <p class="lead rise d2">PPP contracts, privatisation due diligence and corporate transactions. Now in the Legal Wing of the Punjab Public Private Partnership Authority.</p>
   <div class="badges rise d2"><span><b>LLM</b> Corporate Law and Practice</span><span><b>5</b> merits on the Bar course</span><span><b>2×</b> Academic Excellence Scholar</span></div>
   <div class="cta rise d3"><a class="btn" href="https://www.linkedin.com/in/armannazirchaudhry">Connect on LinkedIn</a><a class="btn o" href="punjab-ppp-act-2025.html">Read the PPP Act guide</a></div>
@@ -119,8 +120,8 @@ nav.open .h{display:block;flex:0 0 100%;order:9;font-size:17px;opacity:1;padding
     <div class="stats">
       <div><b>4 yrs</b><span>of transactional and advisory practice across corporate, banking and public procurement</span></div>
       <div><b>1</b><span>bank privatisation: legal due diligence for First Women Bank Limited</span></div>
-      <div><b>14</b><span>law firms evaluated for the P4A Legal Stream panel, evidence for every finding</span></div>
-      <div><b>15</b><span>places on the Punjab Young Professionals Programme that selected me</span></div>
+      <div><b>3</b><span>PPP projects at P4A so far: a road, a bus station and truck stands</span></div>
+      <div><b>15</b><span>places on the Punjab Young Professionals Programme, and I was selected for one</span></div>
     </div>
   </div>
 </section>
@@ -130,7 +131,8 @@ nav.open .h{display:block;flex:0 0 100%;order:9;font-size:17px;opacity:1;padding
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 .filters button{min-height:36px;border:0;border-radius:980px;padding:0 16px;font:500 14px Inter,sans-serif;background:var(--tile);color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px max(5vw,16px) 8px;margin:0 calc(-1 * max(5vw,16px));scrollbar-width:none}
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px calc(50vw - 50%) 8px;margin:0 calc(50% - 50vw);scroll-padding-inline:max(50vw - 540px,max(5vw,16px));scrollbar-width:none}
+html,body{overflow-x:clip}
 .gal::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:var(--tile);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:430px}
 .card svg{width:56px;height:56px;margin-bottom:auto;flex:none}
@@ -382,7 +384,7 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max
     </dl>
   </div>
 </section>
-<footer><div><span>© 2026 Arman Nazir Chaudhry</span><span>Lahore, Pakistan</span></div></footer>
+<footer><div><span>© 2026 Arman Nazir Chaudhry · Updated December 2026</span><span class="fl"><a href="punjab-ppp-act-2025.html">PPP Act guide</a><a href="https://www.linkedin.com/in/armannazirchaudhry">LinkedIn</a><a href="arman-nazir-chaudhry.vcf" download>Save contact</a></span></div></footer>
 
 <script>
 {
@@ -404,11 +406,11 @@ const ic={
  court:`<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M8 48h40M12 48V24h32v24M8 24 28 10l20 14"/><path d="M22 48V34h12v14" fill="${G}" stroke="none"/></svg>`,
  shield:`<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M28 6 8 14v12c0 12 8 20 20 24 12-4 20-12 20-24V14z"/><path d="m20 28 6 6 10-12" stroke="${G}"/></svg>`};
 const cards=[
- ["bank","Banking","Lexium Attorneys","First Women Bank privatisation","A pivotal role in the Legal Due Diligence stream for the privatisation of First Women Bank Limited: corporate governance records, regulatory compliance, banking licences, loan portfolios and state-owned entity liabilities.",1],
+ ["bank","Banking","Lexium Attorneys","First Women Bank privatisation","Legal due diligence on corporate governance records, regulatory compliance, banking licences, loan portfolios and state-owned entity liabilities. The privatisation completed on 15 April 2026, when control passed to an affiliate of the UAE's International Holding Company.",1],
  ["road","PPP","P4A · Category A","Faisalabad–Chiniot–Sargodha Road","Review of the EOI, addenda, RFP and draft PPP contract for the road project."],
  ["bus","PPP","P4A","District Bus Station and Parking Plaza","Drafting the construction, engineering, completion and O&M provisions of the PPP agreement, within a four-person drafting team.",1],
  ["truck","PPP","P4A","Truck stands PPP contract","Drafted in line with World Bank and international practice."],
- ["scale","PPP","P4A · Legal Stream","Qualifying the legal panel","Pre-qualification and evaluation of 14 law firms for the Transaction Advisory Panel, scored against the eligibility criteria and required documents."],
+ ["scale","PPP","P4A","Transaction Advisory Panel","Legal-stream work on the pre-qualification of advisers, against the eligibility criteria and required documents."],
  ["doc","PPP","P4A","Opinions under the PPP Act","Memos and opinions for the Chief Legal Officer under the Punjab PPP Act and Rules, including Rules 77 and 91 and Grievance Redress Committees."],
  ["check","PPP","P4A","RFP and DCA checklist","A checklist the Legal Wing uses to review PPP procurement documents, and research on custody of adviser and bidder records."],
  ["book","PPP","P4A · ongoing","PPP guideline and toolkit","A working guide for the Legal Wing, drawn from international guidelines and sample contracts."],

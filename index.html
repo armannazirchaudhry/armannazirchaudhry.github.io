@@ -44,8 +44,30 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer .fl a{color:inherit}footer .fl a:hover{color:var(--ink)}
 </style>
+<style>
+h1,h2,.lead{text-wrap:balance}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:linear-gradient(90deg,#2997ff,#5e5ce6);transform-origin:left;transform:scaleX(0);pointer-events:none}
+nav a.h{position:relative;transition:opacity .2s}
+nav a.h[aria-current="true"]{opacity:1}
+nav a.h[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#2997ff}
+.cue{display:flex;flex-direction:column;align-items:center;gap:10px;margin:56px auto 0;color:#6e6e73;font-size:12px;letter-spacing:.14em;text-transform:uppercase;animation:hlin 1s cubic-bezier(.2,.7,.2,1) 6.4s both;transition:opacity .4s}
+.cue i{width:1px;height:44px;background:linear-gradient(#6e6e73,transparent);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:-1px;top:-14px;width:3px;height:14px;border-radius:2px;background:#2997ff;animation:drip 1.8s cubic-bezier(.6,0,.4,1) infinite 7s}
+@keyframes drip{to{top:44px}}
+.cue.gone{opacity:0}
+.totop{position:fixed;right:20px;bottom:20px;z-index:50;width:48px;height:48px;border-radius:50%;border:0;background:rgba(29,29,31,.82);color:#f5f5f7;display:grid;place-items:center;cursor:pointer;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:focus-visible{outline:2px solid #2997ff;outline-offset:3px}
+.glow{position:relative;isolation:isolate}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(41,151,255,.16),transparent 45%);opacity:0;transition:opacity .35s;z-index:-1;pointer-events:none}
+.glow:hover::before{opacity:1}
+.cp{margin-left:10px;border:0;border-radius:980px;padding:4px 12px;font:500 13px Inter,sans-serif;background:#2c2c2e;color:#2997ff;cursor:pointer;vertical-align:middle}
+.cp:focus-visible{outline:2px solid #2997ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cue,.cue i::after{animation:none}.totop{transition:none}.glow::before{display:none}}
+</style>
 </head>
 <body>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <a href="#about" style="position:absolute;left:-9999px;top:8px;z-index:99;background:#0071e3;color:#fff;padding:10px 16px;border-radius:980px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
 
 <style>
@@ -104,6 +126,7 @@ nav.open .h{display:block;flex:0 0 100%;order:9;font-size:17px;opacity:1;padding
   <p class="lead">PPP contracts, privatisation due diligence and corporate transactions. Now in the Legal Wing of the Punjab Public Private Partnership Authority.</p>
   <div class="badges"><span><b>LLM</b> Corporate Law and Practice</span><span><b>5</b> merits on the Bar course</span><span><b>2×</b> Academic Excellence Scholar</span></div>
   <div class="cta"><a class="btn" href="https://www.linkedin.com/in/armannazirchaudhry">Connect on LinkedIn</a><a class="btn o" href="punjab-ppp-act-2025.html">Read the PPP Act guide</a></div>
+  <a class="cue" href="#about" id="cue" aria-label="Scroll to the next section"><span>Scroll</span><i></i></a>
   
 </header>
 
@@ -143,6 +166,18 @@ nav.open .h{display:block;flex:0 0 100%;order:9;font-size:17px;opacity:1;padding
       <div><b>3</b><span>PPP projects at P4A so far: a road, a bus station and truck stands</span></div>
       <div><b>1 of 15</b><span>selected for the Punjab Young Professionals Programme, from 4,500 applicants</span></div>
     </div>
+  
+    <div class="mq" aria-label="Memberships and institutions"><div class="mq-t">
+      <span>Punjab Bar Council</span><span>Lahore Bar Association</span><span>The Honourable Society of Lincoln's Inn</span><span>City St George's, University of London</span><span>University of London</span><span>Royal Courts of Justice</span><span>Punjab PPP Authority</span><span>Aitchison College</span>
+      <span aria-hidden="true">Punjab Bar Council</span><span aria-hidden="true">Lahore Bar Association</span><span aria-hidden="true">The Honourable Society of Lincoln's Inn</span><span aria-hidden="true">City St George's, University of London</span><span aria-hidden="true">University of London</span><span aria-hidden="true">Royal Courts of Justice</span><span aria-hidden="true">Punjab PPP Authority</span><span aria-hidden="true">Aitchison College</span>
+    </div></div>
+    <style>.mq{margin-top:72px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 48s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq span{font:600 clamp(17px,1.6vw,21px) "Inter Tight",sans-serif;letter-spacing:-.01em;color:var(--sub);white-space:nowrap;padding:0 0 0 28px;display:inline-flex;align-items:center;gap:28px}
+.mq span::after{content:"";width:5px;height:5px;border-radius:50%;background:#0071e3;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq-t{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:12px}.mq span{padding:0 14px;gap:14px}.mq span::after{display:none}.mq-t span[aria-hidden]{display:none}.mq{mask-image:none;-webkit-mask-image:none}}</style>
   </div>
 </section>
 
@@ -192,6 +227,47 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     <article><h3>Privatisation and banking</h3><p>Legal due diligence on governance, licences, loan portfolios and state liabilities, and banking transactions for HBL.</p></article>
     <article><h3>Corporate and commercial</h3><p>Contracts, restructuring documents and trade instruments for MCB Bank, Hyundai Motor Company and the Nishat Group.</p></article>
     <article><h3>Construction and procurement</h3><p>EPC, supply and sub-contracts, tender reviews under PPRA rules, guarantees and claims.</p></article>
+  </div>
+</section>
+
+<style>
+.story .wrap>h2,.story .lead{color:#f5f5f7}.story .lead{color:#a1a1a6}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:40px}
+.st-pin{position:sticky;top:96px;height:calc(100vh - 160px);max-height:620px;display:flex;flex-direction:column;justify-content:center}
+.st-stage{display:grid}
+.st-stage span{grid-area:1/1;font:700 clamp(56px,8.5vw,128px)/1.08 "Inter Tight",sans-serif;letter-spacing:-.05em;padding-bottom:.12em;background:linear-gradient(180deg,#fff 30%,#6e6e73);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(12px);transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),filter .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.st-stage span.on{opacity:1;filter:none;transform:none}
+.st-bar{height:3px;border-radius:3px;background:#2c2c2e;margin-top:28px;max-width:360px;overflow:hidden}
+.st-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2997ff,#5e5ce6);transform-origin:left;transform:scaleX(.2);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.st-n{margin-top:14px;font-size:14px;color:#6e6e73;font-variant-numeric:tabular-nums}
+.st-steps article{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
+.st-steps article.on{opacity:1}
+.st-steps article:first-child{min-height:60vh}.st-steps article:last-child{min-height:64vh}
+.st-steps small{font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2997ff}
+.st-steps h3{font:600 clamp(28px,3.2vw,40px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.025em;color:#f5f5f7;margin:12px 0 0}
+.st-steps p{color:#a1a1a6;font-size:clamp(17px,1.5vw,19px);margin:14px 0 0;max-width:46ch}
+.st-steps a{color:#2997ff}
+@media(max-width:760px){.st{grid-template-columns:1fr;gap:0}.st-pin{display:none}.st-steps article,.st-steps article:first-child,.st-steps article:last-child{min-height:0;opacity:1;padding:28px 0;border-top:1px solid #2c2c2e}.st-steps article:first-child{border-top:0}.st-steps small{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.st-stage span,.st-bar i,.st-steps article{transition:none}}
+</style>
+<section class="band dark story" id="lifecycle">
+  <div class="wrap">
+    <h2>From idea to handback.</h2>
+    <p class="lead">Where the legal work sits in the life of a public-private partnership.</p>
+    <div class="st">
+      <div class="st-pin" aria-hidden="true">
+        <div class="st-stage"><span class="on">Design.</span><span>Build.</span><span>Finance.</span><span>Operate.</span><span>Transfer.</span></div>
+        <div class="st-bar"><i id="st-bar"></i></div>
+        <div class="st-n" id="st-n">01 / 05</div>
+      </div>
+      <div class="st-steps" id="st-steps">
+        <article class="on"><small>01 · Design</small><h3>Is this a PPP at all?</h3><p>Before any bidder is invited, a project has to pass feasibility and value-for-money tests, and the legal groundwork starts: land, permits and the Implementing Agency's power to contract. Under <a href="punjab-ppp-act-2025.html#s15">section 15</a> of the Punjab PPP Act 2025, the Authority approves the project.</p></article>
+        <article><small>02 · Build</small><h3>Who builds it, and on what terms?</h3><p>Procurement is where a project is won or lost: the EOI, the RFP and its addenda, bid evaluation and the draft PPP agreement. At P4A I have reviewed the EOI, addenda, RFP and draft contract for the Faisalabad–Chiniot–Sargodha Road.</p></article>
+        <article><small>03 · Finance</small><h3>Who carries which risk?</h3><p>Lenders read the contract before they lend. Risk allocation, government support such as <a href="punjab-ppp-act-2025.html#s25">viability gap funding</a>, and security over project assets all have to fit together before financial close.</p></article>
+        <article><small>04 · Operate</small><h3>What happens when things change?</h3><p>For decades the contract governs performance standards, payments, variations and disputes, including when a dispute can go to international arbitration under <a href="punjab-ppp-act-2025.html#s35">section 35</a>.</p></article>
+        <article><small>05 · Transfer</small><h3>How does it end?</h3><p>At the end of the term, or earlier on <a href="punjab-ppp-act-2025.html#s36">termination</a>, the project assets come back to the public side, free of encumbrances as <a href="punjab-ppp-act-2025.html#s18">section 18</a> requires.</p></article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -280,7 +356,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </section>
 
 <style>
-.yr{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;margin:48px 0 10px;padding-left:min(36%,300px)}
+.yr{color:var(--sub);font-size:13px;margin:48px 0 10px;padding-left:calc(min(36%,300px) + 16px)}.yri{position:relative;height:16px}.yri span{position:absolute;top:0;transform:translateX(-50%)}.yri span:first-child{transform:none}.yri span:last-child{transform:translateX(-100%)}
 .tl{display:grid;gap:12px}
 .tr{display:grid;grid-template-columns:min(36%,300px) minmax(0,1fr);align-items:center;gap:16px}
 .tr b{display:block;font-weight:600;font-size:16px}
@@ -288,13 +364,13 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .trk{position:relative;height:30px;background:var(--trk);border-radius:8px}
 .bar{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--ink)}
 .bar.b{background:#0071e3}.bar.g{background:#86868b}
-@media(max-width:600px){.tr{grid-template-columns:1fr;gap:6px}.yr{padding-left:0}}
+@media(max-width:600px){.tr{grid-template-columns:1fr;gap:6px}.yr{padding-left:0}.yri span:nth-child(even){display:none}}
 </style>
 <section class="band alt" id="journey">
   <div class="wrap">
     <h2>The journey.</h2>
     <p class="lead">From Aitchison to the Royal Courts of Justice, and back to Lahore.</p>
-    <div class="yr"><span>2017</span><span>2020</span><span>2023</span><span>2027</span></div>
+    <div class="yr"><div class="yri" id="yr" aria-hidden="true"></div></div>
     <div class="tl" id="tl"></div>
     <style>.ldn{margin:64px 0 0;border-radius:28px;overflow:hidden;background:#000;color:#f5f5f7;position:relative}
 .ldn img{display:block;width:100%;height:auto;aspect-ratio:2400/1100;object-fit:cover}
@@ -456,7 +532,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .vs{margin-top:10px;color:#a1a1a6}
 .gnote{font-size:13px;color:#6e6e73;margin-top:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:600px){.rules{grid-template-columns:1fr}.ring{width:54px;height:54px}.ring svg{width:54px;height:54px}}
+@media(max-width:600px){.hs{flex-wrap:wrap}.hs .n{font-size:24px}.rules{grid-template-columns:1fr}.ring{width:54px;height:54px}.ring svg{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){.gm *,.play::before{animation:none!important;transition:none!important}.gq .w{opacity:1;filter:none;transform:none}}
 </style>
 <section class="band play" id="play" data-depth style="--d:0">
@@ -607,7 +683,7 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max
     <p class="lead">On infrastructure law, writing, or the work of the Human Rights Committee.</p>
     <div class="cta"><a class="btn" href="mailto:thearman.nazir@gmail.com">Email me</a><a class="btn o" href="https://www.linkedin.com/in/armannazirchaudhry">Message on LinkedIn</a><a class="btn o" href="arman-nazir-chaudhry.vcf" download>Save contact</a></div>
     <dl>
-      <div><dt>Email</dt><dd>thearman.nazir@gmail.com</dd></div>
+      <div><dt>Email</dt><dd>thearman.nazir@gmail.com<button class="cp" type="button" id="cp">Copy</button></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/armannazirchaudhry">in/armannazirchaudhry</a></dd></div>
       <div><dt>Based in</dt><dd>Lahore, Pakistan</dd></div>
     </dl>
@@ -666,6 +742,7 @@ document.getElementById('merits').innerHTML=m.map(([n,v])=>`<div class="bi"><spa
 
 const A=2017,B=2027.2,pc=y=>(y-A)/(B-A)*100;
 const tl=[["Aitchison College","to 2019",2017,2019.4,""],["Haidermota & Co, intern","2018",2018.42,2018.7,"g"],["LLB, University of London","2019 – 2022",2019.7,2022.5,""],["Bhandari Naqvi Riaz, intern","2021",2021.6,2021.75,"g"],["Lexium Attorneys","2022 – 2023",2022.7,2023.7,"b"],["LLM and Royal Courts of Justice","London, 2023 – 2024",2023.7,2024.7,""],["Lexium Attorneys, again","2024 – 2025",2024.7,2025.7,"b"],["Independent practice and retainers","2025 – 2026",2025.7,2026.8,"g"],["P4A Legal Wing","Nov 2026 –",2026.84,2027.2,"b"]];
+document.getElementById('yr').innerHTML=[2017,2019,2021,2023,2025,2027].map(y=>`<span style="left:${Math.min(100,pc(y)).toFixed(2)}%">${y}</span>`).join('');
 document.getElementById('tl').innerHTML=tl.map(([n,d,s,e,c])=>`<div class="tr"><div><b>${n}</b><span>${d}</span></div><div class="trk"><div class="bar ${c}" style="left:${pc(s).toFixed(2)}%;width:${Math.max(1.2,pc(e)-pc(s)).toFixed(2)}%"></div></div></div>`).join('');
 
 const by=[["700+","Delegates at a Model UN conference","Organised as Secretary-General of the Aitchison College Model UN Society."],["300","Students from India and Pakistan","Brought together in a forum with a local NGO, as Lead of the Pakistan Delegation, South Asia SOP."],["20+","Free medical booths in AJK","Founded student-led health camps in four conflict-affected villages in southern Kashmir."],["3,000+","Students represented","On the Aitchison student council, as Prefect and Sikandar House Captain."]];
@@ -720,6 +797,32 @@ document.getElementById('aw').innerHTML=aw.map(([a,b])=>`<li><b>${a}</b>${b}</li
   if(gal){var gio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;gio.disconnect();
     var cs=[].slice.call(gal.children);cs.forEach(function(c,i){c.classList.add('rv','x');c.style.setProperty('--i',Math.min(i,8))});
     void gal.offsetWidth;requestAnimationFrame(function(){cs.forEach(function(c){c.classList.add('in')})})},{threshold:.15});gio.observe(gal)}
+})();
+</script>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prog=document.getElementById('prog'),top=document.getElementById('totop'),cue=document.getElementById('cue'),tk=false;
+  function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){var h=document.documentElement.scrollHeight-innerHeight,y=scrollY;prog.style.transform='scaleX('+(h>0?y/h:0)+')';top.classList.toggle('show',y>innerHeight*1.5);if(cue)cue.classList.toggle('gone',y>40);tk=false})}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  // active section in the nav
+  var links=[].slice.call(document.querySelectorAll('nav a.h')),map={};
+  links.forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var el=document.getElementById(id);if(el)map[id]=a});
+  if('IntersectionObserver' in window){var nio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){nio.observe(document.getElementById(id))})}
+  // pinned lifecycle story
+  var arts=[].slice.call(document.querySelectorAll('#st-steps article')),words=[].slice.call(document.querySelectorAll('.st-stage span')),bar=document.getElementById('st-bar'),n=document.getElementById('st-n');
+  function setStep(k){arts.forEach(function(a,i){a.classList.toggle('on',i===k)});words.forEach(function(w,i){w.classList.toggle('on',i===k)});bar.style.transform='scaleX('+((k+1)/arts.length)+')';n.textContent='0'+(k+1)+' / 0'+arts.length}
+  if(arts.length&&'IntersectionObserver' in window){var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setStep(arts.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});arts.forEach(function(a){sio.observe(a)})}
+  // cursor glow on cards
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.pa > article, #academics article, .ins .mini, .ins .feat, .gm, .ldn').forEach(function(c){c.classList.add('glow')});
+    document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.glow, #gal > *');if(!c)return;if(!c.classList.contains('glow'))c.classList.add('glow');var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})}
+  // copy email
+  var cp=document.getElementById('cp');
+  if(cp)cp.addEventListener('click',function(){var done=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy'},1800)},fail=function(){cp.textContent='Select and copy'};try{navigator.clipboard.writeText('thearman.nazir@gmail.com').then(done,fail)}catch(e){fail()}});
 })();
 </script>
 </body>

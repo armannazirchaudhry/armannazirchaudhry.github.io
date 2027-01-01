@@ -1,0 +1,177 @@
+{
+  "date": "2027-01-01",
+  "number": 1,
+  "stories": [
+    {
+      "slug": "industrial-power-tariff",
+      "section": "Economy",
+      "mood": "hopeful",
+      "lead": true,
+      "headline": "Factories start the year on a cheaper power rate",
+      "dek": "From January, industry pays a flat Rs25.20 a unit, about nine US cents. The government says that is close to half what it paid in 2024.",
+      "body": [
+        "Prime Minister Shehbaz Sharif announced the special industrial tariff on Tuesday. It covers large, medium and small industries across the country and takes effect this month.",
+        "The same package has 18 banks backing a Rs1,225 billion financing arrangement to deal with the power sector's circular debt, the money owed around the chain of generators, distributors and the state. The government is also aiming for its first integrated energy plan by June 2027."
+      ],
+      "why": "Electricity is one of the biggest costs for textile mills and other exporters. A cheaper, predictable rate makes Pakistani goods easier to price against competitors in Bangladesh, India and Vietnam.",
+      "watch": "Whether January's bills show the new rate, and how the cut is paid for without adding to the circular debt it is meant to shrink.",
+      "scene": {
+        "type": "compare",
+        "title": "Industrial power cost, indexed",
+        "unit": "index",
+        "before": {"label": "2024", "value": 100},
+        "after": {"label": "January 2027", "value": 52},
+        "note": "The government describes the cut as nearly 50% since 2024. The index shows that claim; it is not a bill.",
+        "captions": ["2024: industry's power cost, set at 100.", "January 2027: the new flat rate of Rs25.20 a unit.", "The government puts the fall at nearly half.", "18 banks are backing Rs1,225bn to tackle circular debt."]
+      },
+      "sources": [
+        {"name": "Pakistan Today, 30 December 2026", "url": "https://issuu.com/pakistantoday-paperazzi/docs/epaper_26-12-30_khi"}
+      ]
+    },
+    {
+      "slug": "ml1-karachi-rohri",
+      "section": "Infrastructure",
+      "mood": "action",
+      "headline": "The 480km Karachi–Rohri rebuild is due to start this month",
+      "dek": "The $2.5 billion first phase of ML-1 is meant to let trains run at up to 160km/h on the line that carries nearly all of Pakistan's rail freight.",
+      "body": [
+        "Pakistan Railways has targeted January 2027 for civil works on the first phase of Main Line-1, with lenders led by the Asian Development Bank financing it. The work covers new up and down tracks, fencing along the corridor, upgraded stations and freight yards, and repaired bridges and culverts.",
+        "The Karachi–Rohri section was picked first because it is among the worst on the network. The railways minister has said the system recorded 349 derailments between January 2022 and September 2026, with faulty track the leading cause. Construction is expected to take two and a half to three years."
+      ],
+      "why": "The corridor carries about 98% of rail freight and 76% of passengers. Faster, safer freight means fewer trucks on the N-5 and cheaper movement of goods from Karachi's ports.",
+      "watch": "Whether contracts are signed and work actually starts on the ground this month. ML-1 has had start dates before, including July 2026.",
+      "scene": {
+        "type": "route",
+        "title": "ML-1 phase one",
+        "stops": ["Karachi", "Hyderabad", "Nawabshah", "Rohri"],
+        "speed": 160,
+        "captions": ["Phase one runs 480km, Karachi to Rohri.", "Cost: $2.5 billion.", "Target speed after the upgrade: 160km/h.", "349 derailments since 2022, mostly on bad track."]
+      },
+      "sources": [
+        {"name": "Dawn", "url": "https://www.dawn.com/news/2023146"},
+        {"name": "The Express Tribune, 23 October 2026", "url": "https://tribune.com.pk/story/2636414/25-billion-karachi-rohri-rail-project-set-for-2027"},
+        {"name": "Zameen News", "url": "https://www.zameen.com/news/pak-targets-january-2027-start-for-ml-1-first-phase.html"}
+      ]
+    },
+    {
+      "slug": "kunbhar-atc-trial",
+      "section": "Courts",
+      "mood": "serious",
+      "headline": "Supreme Court sends the Dr Shahnawaz case back to the anti-terrorism court",
+      "dek": "The Sindh High Court could not take back an order it had already signed with everyone's consent, the Supreme Court held.",
+      "body": [
+        "Dr Shahnawaz Kunbhar, a senior medical officer accused of blasphemy, was killed in what is alleged to have been a fake police encounter. The case was before an anti-terrorism court. The Sindh High Court first passed a consent order in the case, then recalled it and, on 7 April 2026, held that only a sessions court could try it.",
+        "A three-member bench of the Supreme Court has set that ruling aside and restored the anti-terrorism court's jurisdiction. Writing for the bench, Justice Muhammad Ali Mazhar relied on section 369 of the Code of Criminal Procedure: once a court signs its final judgment or order, it is functus officio, meaning its job is done, and it can only fix clerical or arithmetical slips. The court also stressed that prosecutors act as independent officers of the court."
+      ],
+      "why": "The ruling is about finality. If a court could quietly undo an order it had signed, no party could rely on any order, and trials in sensitive cases could be moved around indefinitely.",
+      "watch": "How quickly the anti-terrorism court resumes the trial.",
+      "scene": {
+        "type": "courts",
+        "title": "Where the case went",
+        "steps": ["Anti-terrorism court", "Sindh High Court", "Supreme Court", "Anti-terrorism court"],
+        "captions": ["The trial starts in the anti-terrorism court.", "The High Court signs a consent order, then recalls it.", "The Supreme Court: a signed final order can't be taken back.", "The case returns to the anti-terrorism court."]
+      },
+      "sources": [
+        {"name": "The Express Tribune, 26 December 2026", "url": "https://tribune.com.pk/story/2647458/sc-restores-atc-trial-in-dr-shahnawaz-case"},
+        {"name": "Business Recorder", "url": "https://www.brecorder.com/news/40455223"},
+        {"name": "Dawn, 25 December 2026", "url": "https://www.dawn.com/news/2053669/supreme-court-censures-sindh-high-court-over-recall-of-consent-order-in-dr-kunbhar-custodial-death-case"}
+      ]
+    },
+    {
+      "slug": "trg-greentree",
+      "section": "Courts",
+      "mood": "serious",
+      "headline": "Supreme Court says the TRG share deal broke company law",
+      "dek": "Greentree's purchase of TRG Pakistan shares, paid for entirely by TRG International, breached section 86(2) of the Companies Act 2017.",
+      "body": [
+        "The Supreme Court released a 124-page judgment giving its reasons for a short order of 11 May 2026. That order turned the petitions of Greentree Holdings, TRG International and TRG Pakistan into appeals and dismissed them, with costs.",
+        "The court held that Greentree's acquisition of shares in TRG Pakistan, which was funded entirely by TRG International, violated section 86(2) of the Companies Act 2017. The appeals had challenged a Sindh High Court judgment of 20 June 2025."
+      ],
+      "why": "TRG is listed on the Pakistan Stock Exchange. The judgment tells listed groups how far the courts will look through who is paying for a share purchase, not just whose name is on it.",
+      "watch": "Any review petition, and what follows at the company for shareholders.",
+      "scene": {
+        "type": "flow",
+        "title": "Who paid, who bought",
+        "nodes": ["TRG International", "Greentree Holdings", "TRG Pakistan shares"],
+        "edges": ["funds 100%", "buys"],
+        "stamp": "s.86(2) breached",
+        "captions": ["TRG International puts up all the money.", "Greentree uses it to buy TRG Pakistan shares.", "The Supreme Court: that breached section 86(2)."]
+      },
+      "sources": [
+        {"name": "Dawn, 22 December 2026", "url": "https://www.dawn.com/news/2052938/sc-rules-trg-share-purchase-unlawful"},
+        {"name": "Mettis Global, 21 December 2026", "url": "https://mettisglobal.news/Greentree-deal-Devised-to-Circumvent-the-law-SC-65795"}
+      ]
+    },
+    {
+      "slug": "prisons-under-trial",
+      "section": "Justice",
+      "mood": "sad",
+      "headline": "Three in four of the people in Pakistan's prisons haven't been tried",
+      "dek": "Jails hold 110,513 people in space built for 68,832. The under-trial prisoners alone would fill every cell in the country.",
+      "body": [
+        "The Annual Prisons Data Report 2026, from the National Commission for Human Rights and Justice Project Pakistan, found 82,988 people under trial, 75% of everyone in prison. That group on its own is 14,156 larger than the country's total prison capacity.",
+        "Punjab is the most crowded. Official figures cited by the Human Rights Commission of Pakistan put its September 2026 population at 74,773 in 45 prisons built for 39,204, with 54,932 awaiting trial."
+      ],
+      "why": "Most of these people are legally innocent. Long waits for a first hearing, missing witnesses and the lack of a lawyer keep them inside, at public cost.",
+      "watch": "Whether courts and bar associations use the bail rules the law already has for people held past its time limits.",
+      "scene": {
+        "type": "bars",
+        "title": "Pakistan's prisons, 2026",
+        "cap": {"value": 68832, "label": "Capacity 68,832"},
+        "items": [
+          {"label": "Everyone in prison", "value": 110513},
+          {"label": "Awaiting trial", "value": 82988}
+        ],
+        "captions": ["Pakistan's prisons have room for 68,832.", "They hold 110,513.", "82,988 of them have not been tried.", "That alone is more than every cell in the country."]
+      },
+      "sources": [
+        {"name": "The Express Tribune", "url": "https://tribune.com.pk/story/2634153/prisons-operating-at-161-capacity?amp=1"},
+        {"name": "EU Delegation to Pakistan", "url": "https://www.eeas.europa.eu/delegations/pakistan/pakistans-prison-population-reaches-110513-75-prisoners-await-trial_en"},
+        {"name": "The Express Tribune, 7 October 2026", "url": "https://tribune.com.pk/story/2633386/three-quarters-of-inmates-await-trial"}
+      ]
+    },
+    {
+      "slug": "world-2026-2027",
+      "section": "World",
+      "mood": "serious",
+      "headline": "The year the world got rougher, and what 2027 already has booked",
+      "dek": "War with Iran, a captured president and record heat shaped 2026. France votes in April.",
+      "body": [
+        "In January 2026 US forces seized Venezuela's president, Nicolás Maduro, who remains in American custody. In February the US went to war with Iran, the Strait of Hormuz was blockaded and fuel prices jumped around the world, Pakistan's included. The year ended with US air strikes on Cuba that drew wide condemnation, and Gaza still devastated.",
+        "Climate was brutal too: record European heatwaves, El Niño droughts and floods in the Americas, and a glacier collapse on the Nepal–China border that killed more than 4,000 people. On the calendar for 2027: France's presidential election in April, the Women's World Cup in Brazil, and a Rugby World Cup in Australia."
+      ],
+      "why": "For Pakistan, the Gulf and oil prices are the link. The Hormuz shock showed how fast a war far away reaches the petrol pump here.",
+      "watch": "The Gulf, and the oil price, before anything else.",
+      "scene": {
+        "type": "timeline",
+        "title": "2026 to 2027",
+        "events": [
+          {"when": "Jan 2026", "what": "Maduro seized"},
+          {"when": "Feb 2026", "what": "US–Iran war; Hormuz blockade"},
+          {"when": "Summer", "what": "Record heat in Europe"},
+          {"when": "Dec 2026", "what": "US strikes on Cuba"},
+          {"when": "Apr 2027", "what": "France votes"}
+        ],
+        "captions": ["January: Venezuela's president seized.", "February: war with Iran, Hormuz blockaded.", "Summer: record heat across Europe.", "December: US strikes on Cuba.", "April 2027: France elects a president."]
+      },
+      "sources": [
+        {"name": "AFP via Free Malaysia Today, 31 December 2026", "url": "https://www.freemalaysiatoday.com/category/highlight/2026/12/31/world-bids-farewell-to-year-of-war-ai-fears-and-climate-devastation"},
+        {"name": "bdnews24, 30 December 2026", "url": "https://bdnews24.com/world/p127ydd580"}
+      ]
+    }
+  ],
+  "satire": [
+    {
+      "headline": "Circular debt's New Year resolution: 'This year I become a straight line'",
+      "body": "Speaking from somewhere between a power plant, a distribution company and the Ministry of Finance, the circular debt said 2027 would be different. 'Rs1,225 billion from 18 banks is a lot of therapy,' it said, before being paid by itself and owing itself the difference."
+    },
+    {
+      "headline": "Trains told to practise 160km/h in their heads until the track is ready",
+      "body": "Pakistan Railways has issued new guidance asking locomotives on the Karachi–Rohri line to visualise high speed while continuing at their current pace. 'Manifesting is free,' a spokes-engine said. 'Track is $2.5 billion.'"
+    },
+    {
+      "headline": "Nation's calculators placed on standby for the fortnightly petrol review",
+      "body": "Households across the country have charged their calculators, cleared a space on the fridge and warned their motorcycles not to get attached to any price."
+    }
+  ]
+}

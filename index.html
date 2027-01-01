@@ -907,6 +907,7 @@ document.getElementById('pf-cr').innerHTML=C.filter(function(c){return IMG[c.id]
 .gnote{font-size:13px;color:#6e6e73;margin-top:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:600px){.hs{flex-wrap:wrap}.hs .n{font-size:24px}.rules{grid-template-columns:1fr}.ring{width:54px;height:54px}.ring svg{width:54px;height:54px}}
+.gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}.gstats div{background:#1c1c1e;border-radius:14px;padding:12px 6px;text-align:center}.gstats b{display:block;font-size:26px;font-weight:700;color:#f5f5f7;font-variant-numeric:tabular-nums}.gstats small{color:#a1a1a6;font-size:12px}.gnext{color:#a1a1a6;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.gm *,.play::before{animation:none!important;transition:none!important}.gq .w{opacity:1;filter:none;transform:none}}
 </style>
 <section class="band play" id="play" data-depth style="--d:0">
@@ -922,6 +923,7 @@ document.getElementById('pf-cr').innerHTML=C.filter(function(c){return IMG[c.id]
         <div class="hs"><span class="tr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><b>High score: Arman Nazir Chaudhry</b><span>Deep cuts only</span></div><span class="n">700</span></div>
         <button class="gbtn" type="button" id="g-go">Start today's game</button>
         <p class="gnote" id="g-best"></p>
+        <div class="gstats" id="g-st0" hidden></div>
       </div>
       <div id="g-run" hidden>
         <div class="ghud">
@@ -947,6 +949,8 @@ document.getElementById('pf-cr').innerHTML=C.filter(function(c){return IMG[c.id]
         <div class="gbig"><span id="g-total">0</span><small>/ 700</small></div>
         <h3 id="g-rank" style="margin-top:8px"></h3>
         <p class="vs" id="g-vs"></p>
+        <div class="gstats" id="g-st" aria-label="Your Obiter stats"></div>
+        <p class="gnote gnext" id="g-next" aria-live="off"></p>
         <ul class="gres" id="g-list"></ul>
         <button class="gbtn" type="button" id="g-share">Copy my result</button>
         <button class="gbtn o s2" type="button" id="g-card">Share as image</button><button class="gbtn o" type="button" id="g-again" style="margin-left:8px">Play a practice round</button>
@@ -992,9 +996,20 @@ document.getElementById('pf-cr').innerHTML=C.filter(function(c){return IMG[c.id]
   var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'});
   var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   var nice=new Date(today+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  $('g-date').textContent='Today\u2019s game \u00b7 '+nice;
+  var tUTC=Date.UTC(+today.slice(0,4),+today.slice(5,7)-1,+today.slice(8,10)),num=Math.max(1,Math.floor((tUTC-Date.UTC(2027,0,1))/864e5)+1);
+  var URL0='https://armannazirchaudhry.github.io/obiter.html';
+  function hist(){var h=store.get('obiter-hist')||{};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^obiter-(\d{4}-\d{2}-\d{2})$/.exec(k||'');if(m&&h[m[1]]==null)h[m[1]]=store.get(k)}}catch(e){}return h}
+  function ds(t){return new Date(t).toISOString().slice(0,10)}
+  function stats(){var h=hist(),d=Object.keys(h).filter(function(k){return typeof h[k]==='number'}).sort(),best=0,sum=0;d.forEach(function(k){best=Math.max(best,h[k]);sum+=h[k]});
+    var cur=0,t=tUTC;if(h[today]==null)t-=864e5;while(h[ds(t)]!=null){cur++;t-=864e5}
+    var mx=0,run=0,pt=null;d.forEach(function(k){var tt=Date.parse(k+'T00:00:00Z');run=(pt!==null&&tt-pt===864e5)?run+1:1;if(run>mx)mx=run;pt=tt});
+    return {played:d.length,best:best,avg:d.length?Math.round(sum/d.length):0,cur:cur,max:mx}}
+  function statHTML(){var x=stats();return [['Played',x.played],['Streak',x.cur],['Best streak',x.max],['Best score',x.best]].map(function(a){return '<div><b>'+a[1]+'</b><small>'+a[0]+'</small></div>'}).join('')}
+  function untilNext(){var n=Date.now(),o=18e6,nx=(Math.floor((n+o)/864e5)+1)*864e5-o,s=Math.max(0,Math.floor((nx-n)/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60;return h+'h '+(m<10?'0':'')+m+'m '+(z<10?'0':'')+z+'s'}
+  var cd;function countdown(id){clearInterval(cd);var f=function(){$(id).textContent='Next Obiter in '+untilNext()+' (midnight, Pakistan time)'};f();cd=setInterval(f,1000)}
+  $('g-date').textContent='Obiter #'+num+' \u00b7 '+nice;
   var prev=store.get('obiter-'+today);
-  if(prev!==null){$('g-best').textContent='You scored '+prev+' today. New prompts tomorrow, or play a practice round now.';$('g-go').textContent='Play a practice round'}
+  if(prev!==null){$('g-best').textContent='You scored '+prev+' on Obiter #'+num+'. New prompts at midnight, or play a practice round now.';$('g-go').textContent='Play a practice round';$('g-st0').innerHTML=statHTML();$('g-st0').hidden=false}
   var HS=700, sec=$('play'), CIRC=169.6;
   var set,step,score,results,timer,left,practice,deadline,busy,live;
   function show(id){['g-start','g-run','g-end'].forEach(function(x){$(x).hidden=(x!==id)})}
@@ -1039,7 +1054,7 @@ document.getElementById('pf-cr').innerHTML=C.filter(function(c){return IMG[c.id]
     var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b0b0f');g.addColorStop(1,'#1c1c24');x.fillStyle=g;x.fillRect(0,0,W,H);
     var r=x.createRadialGradient(W*.8,H*.15,0,W*.8,H*.15,700);r.addColorStop(0,'rgba(41,151,255,.35)');r.addColorStop(1,'rgba(41,151,255,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
     var F='"Inter Tight",Inter,-apple-system,"Helvetica Neue",Arial,sans-serif';
-    x.fillStyle='#86868b';x.font='500 40px '+F;x.fillText('Obiter \u00b7 '+nice+(practice?' \u00b7 practice':''),90,150);
+    x.fillStyle='#86868b';x.font='500 40px '+F;x.fillText('Obiter #'+num+' \u00b7 '+nice+(practice?' \u00b7 practice':''),90,150);
     var tg=x.createLinearGradient(0,260,0,560);tg.addColorStop(0,'#ffffff');tg.addColorStop(1,'#a1a1a6');x.fillStyle=tg;x.font='700 300px '+F;x.fillText(String(score),80,520);
     var w=x.measureText(String(score)).width;x.fillStyle='#86868b';x.font='600 80px '+F;x.fillText('/ 700',100+w,520);
     x.fillStyle='#f5f5f7';x.font='600 64px '+F;x.fillText(rank(score),90,640);
@@ -1049,22 +1064,23 @@ document.getElementById('pf-cr').innerHTML=C.filter(function(c){return IMG[c.id]
     var best=results.filter(function(rr){return rr.pts>=75})[0];
     x.fillStyle='#a1a1a6';x.font='400 40px '+F;x.fillText(best?'Best answer: '+best.a+' ('+T[best.pts]+')':'Seven prompts. Rare answers score more.',90,970);
     x.fillStyle='#f5f5f7';x.font='600 46px '+F;x.fillText('Can you beat it?',90,1150);
-    x.fillStyle='#2997ff';x.font='500 40px '+F;x.fillText('armannazirchaudhry.github.io/#play',90,1215);
+    x.fillStyle='#2997ff';x.font='500 40px '+F;x.fillText('armannazirchaudhry.github.io/obiter',90,1215);
     c.toBlob(function(bl){if(!bl){b.textContent='Not available here';return}
       var f;try{f=new File([bl],'obiter-'+today+'.png',{type:'image/png'})}catch(e){}
-      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Obiter',text:'I scored '+score+'/700 on Obiter. https://armannazirchaudhry.github.io/#play'}).catch(function(){})}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Obiter',text:'I scored '+score+'/700 on Obiter #'+num+'. '+URL0}).catch(function(){})}
       else{var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='obiter-'+today+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);b.textContent='Image saved'}
     },'image/png')});
   function rank(s){return s>=550?'Silk':s>=400?'Partner':s>=250?'Senior associate':s>=100?'Junior':'Pupil'}
   function end(){show('g-end');$('g-card').textContent='Share as image';$('g-share').textContent='Copy my result';sec.style.setProperty('--d',0);countTo($('g-total'),0,score,1200);$('g-rank').textContent='Rank: '+rank(score);
     $('g-vs').textContent=score>=HS?'You matched the high score. Deep cuts only.':(HS-score)+' points short of the high score, held by Arman Nazir Chaudhry.';
     $('g-list').innerHTML=results.map(function(r,i){return '<li style="animation-delay:'+(0.25+i*0.08)+'s"><span>'+(r.a?r.a:'No answer')+'<small>'+r.q+'</small></span><span class="tier t'+r.pts+'">'+(r.pts?T[r.pts]+' \u00b7 '+r.pts:'0')+'</span></li>'}).join('');
-    if(!practice)store.set('obiter-'+today,score)}
+    if(!practice){store.set('obiter-'+today,score);var hh=hist();hh[today]=score;store.set('obiter-hist',hh)}
+    $('g-st').innerHTML=statHTML();countdown('g-next')}
   $('g-go').addEventListener('click',function(){start(store.get('obiter-'+today)!==null)});
   $('g-again').addEventListener('click',function(){start(true)});
   $('g-share').addEventListener('click',function(){
     var sq={0:'\u2B1B',10:'\u2B1C',25:'\uD83D\uDFE6',50:'\uD83D\uDD35',75:'\uD83D\uDFEA',100:'\uD83D\uDC8E'};
-    var txt='Obiter \u00b7 '+nice+(practice?' (practice)':'')+'\n'+results.map(function(r){return sq[r.pts]}).join('')+'\n'+score+'/700 \u00b7 '+rank(score)+'\nhttps://armannazirchaudhry.github.io/#play';
+    var st=stats(),txt='Obiter #'+num+(practice?' (practice)':'')+'\n'+results.map(function(r){return sq[r.pts]}).join('')+'\n'+score+'/700 \u00b7 '+rank(score)+(!practice&&st.cur>1?' \u00b7 \uD83D\uDD25'+st.cur:'')+'\n'+URL0;
     var done=function(){$('g-share').textContent='Copied'},fail=function(){$('g-share').textContent='Copy not allowed here'};
     try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}});
 })();

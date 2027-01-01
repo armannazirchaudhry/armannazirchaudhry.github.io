@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPP risk allocation matrix: a free tool · Arman Nazir Chaudhry</title>
+<meta name="description" content="A free, interactive risk allocation matrix for public-private partnership projects. Allocate 18 common PPP risks to the public side, the private partner or both, add notes, then share a link, download a CSV or print.">
+<link rel="canonical" href="https://armannazirchaudhry.github.io/ppp-risk-matrix.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="PPP risk allocation matrix: a free tool">
+<meta property="og:description" content="Allocate 18 common PPP risks, add notes, then share a link or download a CSV.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://armannazirchaudhry.github.io/ppp-risk-matrix.html">
+<meta property="og:image" content="https://armannazirchaudhry.github.io/risk-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PPP risk allocation matrix","url":"https://armannazirchaudhry.github.io/ppp-risk-matrix.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"Arman Nazir Chaudhry","url":"https://armannazirchaudhry.github.io/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#101011);--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#2c2c2e);--tile:light-dark(#fff,#1c1c1e);--blue:light-dark(#0066cc,#2997ff);--pub:light-dark(#0066cc,#2997ff);--sh:light-dark(#8944ab,#bf5af2);--pri:light-dark(#b25000,#ff9f0a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",-apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;line-height:1.1;margin:0}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;z-index:10}.skip:focus{left:8px}
+nav{position:sticky;top:0;z-index:5;background:rgba(22,22,23,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav .in{max-width:1100px;margin:0 auto;padding:0 22px;height:48px;display:flex;align-items:center;gap:22px}
+nav .me{margin-right:auto;font:600 15px "Inter Tight",sans-serif;color:#f5f5f7}
+nav a{font-size:13px;color:#f5f5f7;opacity:.85}nav a:hover{opacity:1;text-decoration:none}
+header{background:#000;color:#f5f5f7;padding:clamp(64px,10vw,120px) 22px clamp(48px,7vw,80px)}
+header .w,main{max-width:1100px;margin:0 auto}
+.k{color:#86868b;font-size:clamp(15px,1.5vw,18px);margin:0 0 14px}
+header h1{font-size:clamp(38px,5.5vw,68px);font-weight:600;max-width:16ch}
+header p.lead{font-size:clamp(18px,2vw,22px);line-height:1.45;color:#a1a1a6;max-width:54ch;margin:20px 0 0}
+main{padding:40px 22px 80px}
+.note{background:var(--alt);border-radius:18px;padding:20px 24px;color:var(--sub);font-size:15px;line-height:1.5}.note b{color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 16px}
+.bar label{font-size:14px;color:var(--sub)}
+.bar input{flex:1 1 280px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font:inherit;background:var(--tile);color:var(--ink)}
+.btn{min-height:44px;border-radius:980px;border:1px solid var(--blue);background:transparent;color:var(--blue);padding:0 20px;font:500 15px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--blue);color:#fff}
+.btn:focus-visible,.seg input:focus-visible+span,textarea:focus-visible,.bar input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.sum div{background:var(--alt);border-radius:16px;padding:14px 18px}.sum b{display:block;font:600 30px "Inter Tight",sans-serif}.sum small{color:var(--sub);font-size:13px}
+.sum .pu b{color:var(--pub)}.sum .sh b{color:var(--sh)}.sum .pr b{color:var(--pri)}
+.grp{margin-top:34px}
+.grp h2{font-size:clamp(22px,2.6vw,28px);font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.risk{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:10px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.risk h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.risk p{margin:4px 0 0;color:var(--sub);font-size:15px;line-height:1.45}
+.seg{display:inline-flex;background:var(--alt);border-radius:12px;padding:3px;gap:2px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:500;color:var(--sub);cursor:pointer;white-space:nowrap}
+.seg input:checked+span{background:var(--tile);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.seg input[value=u]:checked+span{color:var(--pub)}.seg input[value=s]:checked+span{color:var(--sh)}.seg input[value=r]:checked+span{color:var(--pri)}
+.risk textarea{grid-column:1/-1;width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:15px/1.4 Inter,sans-serif;background:var(--tile);color:var(--ink);resize:vertical}
+.chg{font-size:12px;color:var(--sub);margin-left:6px}
+footer{border-top:1px solid var(--line);padding:26px 22px 40px;color:var(--sub);font-size:13px}footer div{max-width:1100px;margin:0 auto}
+@media (max-width:720px){.risk{grid-template-columns:1fr}.seg{width:100%}.seg label{flex:1}.seg span{justify-content:center;padding:0 8px}}
+@media print{nav,.bar,.btns,footer,.skip{display:none}header{background:none;color:#000;padding:0 0 12px}header p.lead{color:#333}body{font-size:12px}.risk{break-inside:avoid;padding:8px 0}.seg span{min-height:auto;padding:2px 6px}.seg input:not(:checked)+span{display:none}.risk textarea{border:none;padding:0;min-height:0}.risk textarea:placeholder-shown{display:none}.sum div{border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<a class="skip" href="#m">Skip to the matrix</a>
+<nav aria-label="Site"><div class="in"><a class="me" href="./">Arman Nazir Chaudhry</a><a href="punjab-ppp-act-2025.html">PPP Act guide</a><a href="ppp-glossary.html">Glossary</a><a href="./#contact">Contact</a></div></nav>
+<header><div class="w">
+<p class="k">Free tool</p>
+<h1>PPP risk allocation matrix.</h1>
+<p class="lead">Go through 18 risks a public-private partnership usually has to allocate. Give each one to the public side, the private partner, or both, add your notes, then share the link or download it.</p>
+</div></header>
+<main id="m">
+<p class="note"><b>A starting point, not advice.</b> Each risk starts on an allocation often used as a default in PPP practice, on the principle that a risk should sit with the party best able to manage it. Every project differs, and the contract, the procuring authority's policy and the applicable law, such as the Punjab PPP Act and Rules 2025, govern. Nothing you enter leaves your browser unless you share the link.</p>
+<div class="bar">
+<label for="pn">Project</label>
+<input id="pn" type="text" placeholder="Name your project, e.g. District bus terminal" autocomplete="off">
+</div>
+<div class="bar btns">
+<button class="btn p" type="button" id="share">Copy share link</button>
+<button class="btn" type="button" id="csv">Download CSV</button>
+<button class="btn" type="button" id="print">Print or save PDF</button>
+<button class="btn" type="button" id="reset">Reset to defaults</button>
+<span id="msg" role="status" aria-live="polite" style="font-size:14px;color:var(--sub)"></span>
+</div>
+<div class="sum" aria-live="polite"><div class="pu"><b id="cu">0</b><small>Public side</small></div><div class="sh"><b id="cs">0</b><small>Shared</small></div><div class="pr"><b id="cr">0</b><small>Private partner</small></div></div>
+<div id="list"></div>
+</main>
+<footer><div>Made by <a href="./">Arman Nazir Chaudhry</a>, Advocate, Lahore. A free tool for general use, not legal advice. See also the <a href="punjab-ppp-act-2025.html">Punjab PPP Act 2025 guide</a> and the <a href="ppp-glossary.html">PPP glossary</a>.</div></footer>
+<script>
+(function(){
+var R=[
+['Site and approvals',[
+ ['land','Land acquisition and site access','Acquiring the land and handing over a clear site on time.','u'],
+ ['perm','Permits the authority controls','Approvals that only the government side can grant or renew.','u'],
+ ['env','Pre-existing contamination','Pollution or hazards on the site before the contract starts.','u'],
+ ['geo','Unknown ground conditions','Soil, water or utilities found on site that surveys did not show.','s'],
+ ['arch','Archaeological and heritage finds','Work stopping for finds of historic value.','s']]],
+['Design, build and run',[
+ ['des','Design','The design meeting the output specification.','r'],
+ ['con','Construction cost and delay','Overruns and late completion.','r'],
+ ['om','Operation and maintenance','Meeting service standards through the term.','r'],
+ ['tech','Technology and obsolescence','Systems failing or falling behind during the term.','r'],
+ ['hand','Condition at handback','The asset meeting the handback standard at the end.','r']]],
+['Money and markets',[
+ ['fin','Financing before financial close','Raising the debt and equity, and interest rates until close.','r'],
+ ['dem','Demand or traffic','Fewer users or lower revenue than forecast. Often public where the partner is paid for availability.','s'],
+ ['inf','Inflation','Costs rising over the term, usually handled by indexation.','s'],
+ ['fx','Exchange rate','Currency moves where debt or costs are in foreign currency.','s'],
+ ['ins','Insurance','Insurance becoming unavailable or far costlier.','r']]],
+['Law, politics and events',[
+ ['law','General change in law','New laws affecting all businesses alike.','s'],
+ ['pol','Discriminatory change in law or expropriation','Government action aimed at the project or the PPP sector.','u'],
+ ['fm','Force majeure','Natural disasters and similar events beyond either side\u2019s control.','s'],
+ ['def','Authority default','The government side failing to pay or perform.','u']]]];
+var L={u:'Public',s:'Shared',r:'Private'},FLAT=[];R.forEach(function(g){g[1].forEach(function(x){FLAT.push(x)})});
+var $=function(i){return document.getElementById(i)},list=$('list');
+list.innerHTML=R.map(function(g){return '<section class="grp"><h2>'+g[0]+'</h2>'+g[1].map(function(x){
+ return '<div class="risk" id="r-'+x[0]+'"><div><h3 id="h-'+x[0]+'">'+x[1]+'<span class="chg" id="c-'+x[0]+'"></span></h3><p>'+x[2]+'</p></div>'+
+ '<div class="seg" role="radiogroup" aria-labelledby="h-'+x[0]+'">'+['u','s','r'].map(function(v){return '<label><input type="radio" name="'+x[0]+'" value="'+v+'"><span>'+L[v]+'</span></label>'}).join('')+'</div>'+
+ '<textarea id="n-'+x[0]+'" aria-label="Notes on '+x[1]+'" placeholder="Notes: mitigation, caps, relief events, who pays"></textarea></div>'}).join('')+'</section>'}).join('');
+function get(){var o={p:$('pn').value,a:{},n:{}};FLAT.forEach(function(x){var c=document.querySelector('input[name='+x[0]+']:checked');o.a[x[0]]=c?c.value:x[3];var t=$('n-'+x[0]).value;if(t)o.n[x[0]]=t});return o}
+function set(o){$('pn').value=o.p||'';FLAT.forEach(function(x){var v=(o.a&&o.a[x[0]])||x[3];var el=document.querySelector('input[name='+x[0]+'][value='+v+']');if(el)el.checked=true;$('n-'+x[0]).value=(o.n&&o.n[x[0]])||''});upd()}
+function upd(){var c={u:0,s:0,r:0};FLAT.forEach(function(x){var v=document.querySelector('input[name='+x[0]+']:checked').value;c[v]++;$('c-'+x[0]).textContent=v!==x[3]?'changed from '+L[x[3]].toLowerCase():''});$('cu').textContent=c.u;$('cs').textContent=c.s;$('cr').textContent=c.r;save()}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function save(){try{localStorage.setItem('ppp-risk',JSON.stringify(get()))}catch(e){}}
+var start=null;if(location.hash.length>3)start=dec(location.hash.slice(1));if(!start){try{start=JSON.parse(localStorage.getItem('ppp-risk'))}catch(e){}}
+set(start||{});
+list.addEventListener('change',upd);list.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')save()});$('pn').addEventListener('input',save);
+function say(t){$('msg').textContent=t;setTimeout(function(){if($('msg').textContent===t)$('msg').textContent=''},3000)}
+$('share').addEventListener('click',function(){var u=location.origin+location.pathname+'#'+enc(get());try{history.replaceState(null,'',u)}catch(e){}
+ try{navigator.clipboard.writeText(u).then(function(){say('Link copied. Anyone with it sees your allocations and notes.')},function(){say('Copy the address bar to share.')})}catch(e){say('Copy the address bar to share.')}});
+$('csv').addEventListener('click',function(){var o=get(),q=function(s){return '"'+String(s).replace(/"/g,'""')+'"'},rows=[['Group','Risk','Allocation','Default','Notes']];
+ R.forEach(function(g){g[1].forEach(function(x){rows.push([g[0],x[1],L[o.a[x[0]]],L[x[3]],o.n[x[0]]||''])})});
+ var b=new Blob(['\ufeff'+rows.map(function(r){return r.map(q).join(',')}).join('\r\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=((o.p||'ppp').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'ppp')+'-risk-matrix.csv';document.body.appendChild(a);a.click();a.remove();say('CSV downloaded.')});
+$('print').addEventListener('click',function(){window.print()});
+$('reset').addEventListener('click',function(){set({p:$('pn').value});try{history.replaceState(null,'',location.pathname)}catch(e){}say('Back to the defaults. Notes cleared.')});
+})();
+</script>
+<script data-goatcounter="https://armannazirchaudhry.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
